@@ -40,3 +40,5 @@ The right things are two cAdvisor counters: `container_cpu_cfs_throttled_periods
 Older kernels also throttled cgroups that had not used their quota, because unused per-CPU slices expired early; Indeed's engineers [tracked it down](https://engineering.indeedblog.com/blog/2019/12/cpu-throttling-regression-fix/), and the fix landed in Linux 5.4 and was backported to the 4.14, 4.19 and 5.3 stable series. The throttling in the walk-through above is not that bug. It is the quota doing exactly what it says.
 
 ## Memory is the opposite
+
+None of this transfers to memory. CPU is compressible: taking it away makes a process slower and nothing else. Memory is not. The kernel cannot take back a page a process holds without killing the process, which is the whole subject of [the node eviction post](/node-eviction/). So memory needs a limit, and a request equal to it keeps the pod out of the overcommitted band where a neighbour's growth gets you killed. Robusta says the same: memory limits always, memory requests always, and equal.
