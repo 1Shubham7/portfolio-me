@@ -8,3 +8,5 @@ weight: 2
 cover:
     image: "/blog/cpu-limits/cpu-limits.png"
 ---
+
+Every Deployment template I have ever copied has the same four lines: a CPU request, a CPU limit, a memory request, a memory limit. Then someone says "we dropped our CPU limits and p99 went down", and the people who filled in the template from habit, me included, cannot say why that would work. The title is a little stronger than the truth: the honest version is that CPU limits are usually harmful, with a short list of exceptions at the end.
