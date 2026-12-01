@@ -23,7 +23,7 @@ The kubelet turns the two fields into two different kernel mechanisms, and that 
 
 `requests.cpu` becomes `cpu.shares` on cgroup v1 or `cpu.weight` on v2. It is a relative weight, and the kernel consults it only when two cgroups want the same CPU. On a busy node the core's time is split in proportion to requests. On an idle node the weight does nothing and any pod can use whatever is free. That alone is the protection against a noisy neighbour: however much the pod next door wants, it cannot push you below your share, because a ratio does not run out.
 
-`limits.cpu` becomes a CFS bandwidth quota, `cpu.max` on v2, a budget of CPU time in every 100 ms period. The [kernel docs](https://docs.kernel.org/scheduler/sched-bwc.html) put it in one sentence: once the quota is spent, the group's threads are throttled and will not run again until the next period refills it. The kernel does not first check whether anyone else wanted the CPU. The quota applies on a node that is doing nothing else.
+`limits.cpu` becomes a CFS bandwidth quota, `cpu.max` on v2, a budget of CPU time in every 100 ms period. The [kernel docs](https://docs.kernel.org/scheduler/sched-bwc.html) say it in one sentence: "Throttled threads will not be able to run again until the next period when the quota is replenished." Nothing in that checks whether anyone else wanted the CPU; the quota applies on an idle node just the same.
 
 ## Throttled with seven cores idle
 
