@@ -43,6 +43,16 @@ Older kernels also throttled cgroups that had not used their quota, because per-
 
 None of this transfers to memory. CPU is compressible: taking it away makes a process slower and nothing else. Memory is not. The kernel cannot take back a page a process holds without killing the process, which is the whole subject of [the node eviction post](/node-eviction/). So memory needs a limit, and the same advice sets the memory request equal to the limit, which keeps the pod out of the overcommitted band where a neighbour's growth gets you killed.
 
+## Where a CPU limit still belongs
+
+The one that will actually bite you is the runtime. HotSpot has computed `availableProcessors` from the cgroup quota divided by the period since JDK 10 ([JDK-8146115](https://bugs.openjdk.org/browse/JDK-8146115), later backported to 8), so on any JDK from the last few years a JVM with no limit on a 64-core node sizes itself for 64 cores. Builds older than mid-2022 had the opposite problem: with no quota to read, HotSpot fell back to `cpu.shares`, so `requests.cpu: 250m` and no limit meant one processor, until [JDK-8281181](https://bugs.openjdk.org/browse/JDK-8281181) took shares out of the count and was backported to 11 and 17. Go joined in [1.25](https://go.dev/doc/go1.25#container-aware-gomaxprocs): on Linux, `GOMAXPROCS` now defaults to the cgroup CPU limit when that is lower than the logical CPU count, and the release notes say outright that the request is not considered. Drop the limit on one of these and set `GOMAXPROCS` or `-XX:ActiveProcessorCount` yourself.
+
+The static CPU manager is the other hard requirement. [The docs](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) give exclusive cores only to containers that are both in a Guaranteed pod and have integer CPU requests, and Guaranteed means [requests equal to limits](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/) for every container. If you want a core to yourself, the limit is the price.
+
+Then there is predictability, which I find weaker but not wrong. A pod with no limit runs as fast as its neighbours allow, so it benchmarks well on a quiet node and slows down as the node fills up. The [Kubernetes blog's reply](https://kubernetes.io/blog/2023/11/16/the-case-for-kubernetes-resource-limits/) frames it as a trade, opportunistic speed against knowing what you will get, and some teams would rather know.
+
+The last two are really one case, someone else's number being enforced. The whole argument rests on requests being accurate, which is Robusta's second recommendation and the hard one. In a cluster where tenants set requests badly or not at all, the weights are wrong and the limit is the fallback, which is why a ResourceQuota on `limits.cpu` rejects pods that do not set one and a LimitRange exists to fill in a default. A customer who pays for 2 vCPU is the same case from the other side: you may owe them exactly 2, not a burst to 8.
+
 ## Ending notes
 
 Set a CPU request on everything and make it accurate. Do not set a CPU limit unless you are on the list above. Set memory requests equal to memory limits. That is the whole of it.
