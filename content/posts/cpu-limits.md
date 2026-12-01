@@ -43,18 +43,6 @@ Older kernels also throttled cgroups that had not used their quota, because unus
 
 None of this transfers to memory. CPU is compressible: taking it away makes a process slower and nothing else. Memory is not. The kernel cannot take back a page a process holds without killing the process, which is the whole subject of [the node eviction post](/node-eviction/). So memory needs a limit, and a request equal to it keeps the pod out of the overcommitted band where a neighbour's growth gets you killed. Robusta says the same: memory limits always, memory requests always, and equal.
 
-## Where "useless" goes too far
-
-Pinned CPUs. The static CPU manager hands out exclusive cores, and [the docs](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) say only containers that are both in a Guaranteed pod and have integer CPU requests get them. Guaranteed means [requests equal to limits](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/) for every container. If you want a core to yourself, the limit is the price.
-
-Runtimes that size themselves from the limit. HotSpot has computed `availableProcessors` from the cgroup quota divided by the period since JDK 10 ([JDK-8146115](https://bugs.openjdk.org/browse/JDK-8146115), later backported to 8), so a JVM with no limit on a 64-core node sizes itself for 64 cores. Go joined in [1.25](https://go.dev/doc/go1.25#container-aware-gomaxprocs): on Linux, `GOMAXPROCS` now defaults to the cgroup CPU bandwidth limit when that is lower than the logical CPU count, and the release notes say outright that the runtime does not consider the request. Drop the limit on one of these and set `GOMAXPROCS` or `-XX:ActiveProcessorCount` yourself.
-
-Predictable performance. A pod with no limit runs as fast as its neighbours allow, which means it can pass a load test on a quiet node and be slower in production. The [Kubernetes blog's reply](https://kubernetes.io/blog/2023/11/16/the-case-for-kubernetes-resource-limits/) makes this case: no limits trades predictability for opportunistic speed. Some teams would rather know.
-
-Requests you cannot trust. The whole argument rests on accurate requests, Robusta's second recommendation, and that is the hard one. In a multi-tenant cluster where tenants set requests badly or not at all, a limit is the safety net, which is why a ResourceQuota on `limits.cpu` rejects pods that do not set one and a LimitRange exists to fill in a default.
-
-Billing. If a customer pays for 2 vCPU, you may be obliged to give them exactly 2 and not a burst to 8.
-
 ## Ending notes
 
 Set a CPU request on everything and make it accurate. Do not set a CPU limit unless you are on the list above. Set memory requests equal to memory limits. That is the whole of it.
