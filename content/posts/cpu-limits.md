@@ -41,7 +41,7 @@ Older kernels also throttled cgroups that had not used their quota, because per-
 
 ## Memory is the opposite
 
-None of this transfers to memory. CPU is compressible: taking it away makes a process slower and nothing else. Memory is not. The kernel cannot take back a page a process holds without killing the process, which is the whole subject of [the node eviction post](/node-eviction/). So memory needs a limit, and a request equal to it keeps the pod out of the overcommitted band where a neighbour's growth gets you killed. Robusta says the same: memory limits always, memory requests always, and equal.
+None of this transfers to memory. CPU is compressible: taking it away makes a process slower and nothing else. Memory is not. The kernel cannot take back a page a process holds without killing the process, which is the whole subject of [the node eviction post](/node-eviction/). So memory needs a limit, and the same advice sets the memory request equal to the limit, which keeps the pod out of the overcommitted band where a neighbour's growth gets you killed.
 
 ## Ending notes
 
