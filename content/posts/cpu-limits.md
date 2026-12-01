@@ -68,3 +68,5 @@ sum by (namespace, pod, container) (increase(container_cpu_cfs_periods_total{con
 ```
 
 Put the same pod's `container_cpu_usage_seconds_total` rate beside it. Where the first is high and the second is nowhere near the limit, the limit is doing nothing except throttling.
+
+Thanks for your time :)
