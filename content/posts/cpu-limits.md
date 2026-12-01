@@ -57,7 +57,7 @@ The last two are really one case, someone else's number being enforced. The whol
 
 Set a CPU request on everything and make it accurate. Do not set a CPU limit unless you are on the list above. Set memory requests equal to memory limits. That is the whole of it.
 
-If you are cleaning this up across existing clusters, start with the pods paying the latency cost for no benefit: a high throttled-period ratio next to an average CPU well under the limit. The ratio is one query:
+In an existing cluster, start with the pods throttled for nothing: a high throttled-period ratio next to an average CPU well under the limit. The ratio is one query:
 
 ```promql
 sum by (namespace, pod, container) (increase(container_cpu_cfs_throttled_periods_total{container!=""}[5m]))
