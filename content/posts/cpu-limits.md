@@ -38,3 +38,5 @@ Most services do not burst every period like that. They sit mostly idle, a batch
 The right things are two cAdvisor counters: `container_cpu_cfs_throttled_periods_total`, the number of 100 ms periods in which the container was throttled, against `container_cpu_cfs_periods_total`, the number of periods there were. kube-prometheus ships an alert on the ratio, [`CPUThrottlingHigh`](https://github.com/prometheus-operator/kube-prometheus/blob/main/manifests/kubernetesControlPlane-prometheusRule.yaml), which fires at severity `info` when more than 25% of the periods in a 5 minute window were throttled, sustained for 15 minutes. If it has ever fired on a pod whose CPU graph looked calm, this is what it was telling you.
 
 Older kernels also throttled cgroups that had not used their quota, because unused per-CPU slices expired early; Indeed's engineers [tracked it down](https://engineering.indeedblog.com/blog/2019/12/cpu-throttling-regression-fix/), and the fix landed in Linux 5.4 and was backported to the 4.14, 4.19 and 5.3 stable series. The throttling in the walk-through above is not that bug. It is the quota doing exactly what it says.
+
+## Memory is the opposite
