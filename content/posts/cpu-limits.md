@@ -9,7 +9,7 @@ cover:
     image: "/blog/cpu-limits/cpu-limits.png"
 ---
 
-Every Deployment template I have ever copied has the same four lines: a CPU request, a CPU limit, a memory request, a memory limit. Then someone says "we dropped our CPU limits and p99 went down", and the people who filled in the template from habit, me included, cannot say why that would work. The title is a little stronger than the truth: the honest version is that CPU limits are usually harmful, with a short list of exceptions at the end.
+Someone says "we dropped our CPU limits and p99 went down", and nobody in the room, me included, can say why that would work. We set `limits.cpu` because the resources block has a slot for it. The title is a little stronger than the truth: the honest version is that CPU limits are usually harmful, with a short list of exceptions at the end.
 
 ## Two people and a water bottle
 
