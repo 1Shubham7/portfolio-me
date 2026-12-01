@@ -44,3 +44,5 @@ Older kernels also throttled cgroups that had not used their quota, because unus
 None of this transfers to memory. CPU is compressible: taking it away makes a process slower and nothing else. Memory is not. The kernel cannot take back a page a process holds without killing the process, which is the whole subject of [the node eviction post](/node-eviction/). So memory needs a limit, and a request equal to it keeps the pod out of the overcommitted band where a neighbour's growth gets you killed. Robusta says the same: memory limits always, memory requests always, and equal.
 
 ## Where "useless" goes too far
+
+Pinned CPUs. The static CPU manager hands out exclusive cores, and [the docs](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) say only containers that are both in a Guaranteed pod and have integer CPU requests get them. Guaranteed means [requests equal to limits](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/) for every container. If you want a core to yourself, the limit is the price.
