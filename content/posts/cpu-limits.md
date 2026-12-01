@@ -16,3 +16,5 @@ Every Deployment template I have ever copied has the same four lines: a CPU requ
 Most people have read [Robusta's post](https://home.robusta.dev/blog/stop-using-cpu-limits) from 2022, and its analogy is worth repeating. Two people share a magical bottle that produces 3 litres a day, and each needs 1 litre to survive. With no requests and no limits, the greedy one drinks everything and the other dies of thirst. With limits, each is capped at 1 litre, so the day one of them falls ill and needs more, the spare litre sits in the bottle and cannot be touched. With requests only, the greedy one is stopped when a single litre remains, because that litre is reserved, and either of them can drink the spare whenever it is there. Both survive.
 
 CPU behaves like the bottle. A millisecond of core time nobody used in this period does not carry over to the next one; it is gone. A limit does not save it for later. It only makes sure nobody drinks it.
+
+## What the two numbers become on the node
