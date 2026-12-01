@@ -32,3 +32,5 @@ Take `limits.cpu: 1` on a pod that runs eight threads, on an 8-core node. The qu
 Now a request arrives at millisecond 13 that needs 15 ms of CPU. It cannot start until millisecond 100 and finishes around 115. A 15 ms request took just over 100 ms, and every request that arrived during the freeze did the same. That is what moves p99, and the kernel did it on a machine that was idle for 87% of the window.
 
 ## The graph says 30 percent
+
+Most services do not burst every period like that. They sit mostly idle, a batch of requests lands, eight threads wake up, the bucket empties in 12 ms, the container freezes, the batch drains, and the pod goes quiet again. Average that over a minute and the CPU graph can read 30% of the limit while a good share of the periods inside that minute ended in a freeze. The dashboard is not wrong. It is measuring the wrong thing.
