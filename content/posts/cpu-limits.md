@@ -52,3 +52,5 @@ Runtimes that size themselves from the limit. HotSpot has computed `availablePro
 Predictable performance. A pod with no limit runs as fast as its neighbours allow, which means it can pass a load test on a quiet node and be slower in production. The [Kubernetes blog's reply](https://kubernetes.io/blog/2023/11/16/the-case-for-kubernetes-resource-limits/) makes this case: no limits trades predictability for opportunistic speed. Some teams would rather know.
 
 Requests you cannot trust. The whole argument rests on accurate requests, Robusta's second recommendation, and that is the hard one. In a multi-tenant cluster where tenants set requests badly or not at all, a limit is the safety net, which is why a ResourceQuota on `limits.cpu` rejects pods that do not set one and a LimitRange exists to fill in a default.
+
+Billing. If a customer pays for 2 vCPU, you may be obliged to give them exactly 2 and not a burst to 8.
