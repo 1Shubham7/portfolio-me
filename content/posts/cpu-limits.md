@@ -18,3 +18,5 @@ Most people have read [Robusta's post](https://home.robusta.dev/blog/stop-using-
 CPU behaves like the bottle. A millisecond of core time nobody used in this period does not carry over to the next one; it is gone. A limit does not save it for later. It only makes sure nobody drinks it.
 
 ## What the two numbers become on the node
+
+The kubelet turns the two fields into two different kernel mechanisms, and that difference is the whole argument. [The millicores post](/millicores/) has the arithmetic, so this is only the shape.
