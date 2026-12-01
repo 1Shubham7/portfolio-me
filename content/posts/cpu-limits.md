@@ -19,7 +19,7 @@ CPU behaves like the bottle. A millisecond of core time nobody used in this peri
 
 ## What the two numbers become on the node
 
-The kubelet turns the two fields into two different kernel mechanisms, and that difference is the whole argument. [The millicores post](/millicores/) has the arithmetic, so this is only the shape.
+The kubelet turns the two fields into two different kernel mechanisms, and the difference between them is the argument. [The millicores post](/millicores/) has the arithmetic, so this is only the shape.
 
 `requests.cpu` becomes `cpu.shares` on cgroup v1 or `cpu.weight` on v2. It is a relative weight, and the kernel consults it only when two cgroups want the same CPU. On a busy node the core's time is split in proportion to requests. On an idle node the weight does nothing and any pod can use whatever is free. That alone is the protection against a noisy neighbour: however much the pod next door wants, it cannot push you below your share, because a ratio does not run out.
 
