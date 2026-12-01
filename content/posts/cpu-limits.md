@@ -26,3 +26,5 @@ The kubelet turns the two fields into two different kernel mechanisms, and that 
 `limits.cpu` becomes a CFS bandwidth quota, `cpu.max` on v2, a budget of CPU time in every 100 ms period. The [kernel docs](https://docs.kernel.org/scheduler/sched-bwc.html) put it in one sentence: once the quota is spent, the group's threads are throttled and will not run again until the next period refills it. The kernel does not first check whether anyone else wanted the CPU. The quota applies on a node that is doing nothing else.
 
 ## Throttled with seven cores idle
+
+Take `limits.cpu: 1` on a pod that runs eight threads, on an 8-core node. The quota is 100 ms of CPU time per 100 ms period. Eight threads running in parallel spend 100 ms of CPU time in 12.5 ms of wall-clock time. The bucket is empty, every thread in the container stops, and nothing runs for the remaining 87.5 ms. If no other pod wanted the CPU, seven cores' worth of time in that window was thrown away for the sake of a number in a manifest.
