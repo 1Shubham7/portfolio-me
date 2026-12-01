@@ -56,3 +56,5 @@ Requests you cannot trust. The whole argument rests on accurate requests, Robust
 Billing. If a customer pays for 2 vCPU, you may be obliged to give them exactly 2 and not a burst to 8.
 
 ## Ending notes
+
+Set a CPU request on everything and make it accurate. Do not set a CPU limit unless you are on the list above. Set memory requests equal to memory limits. That is the whole of it.
