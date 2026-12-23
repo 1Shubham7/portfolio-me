@@ -95,3 +95,5 @@ ceph pg map 2.1f
 The first shows each pool's PG count and what the autoscaler would change. The second prints the OSDs holding one PG, as an `up` set and an `acting` set: where CRUSH says the PG should be, and which OSDs are serving it right now.
 
 ## What a PVC becomes
+
+With the vocabulary in place, the Kubernetes side is short. Rook's [block storage example](https://rook.io/docs/rook/latest-release/Storage-Configuration/Block-Storage-RBD/block-storage/) is a pool and a StorageClass that points at it. Here it is with the CSI secret parameters and image options trimmed out; take those from Rook's page:
