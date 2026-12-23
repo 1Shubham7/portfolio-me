@@ -195,3 +195,5 @@ Two more failures, neither of which looks like a dead OSD.
 Monitors need a majority. Three monitors survive losing one. Lose two and there is no quorum, and a cluster without quorum stops serving I/O even if every OSD is healthy. That is the reason to run three, on three different nodes.
 
 The other is capacity. Ceph cares about how full each OSD is, not the cluster average. At [85% an OSD is `nearfull`](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/) and you get a warning. At 90% it stops accepting backfill. At 95% it is `full`, and Ceph blocks writes to every pool that uses it, though reads still work. One overfull OSD can stop writes for everybody. `ceph osd df` shows usage and PG count per OSD, and that is the view to alert on, not the total.
+
+### Planned maintenance
