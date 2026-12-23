@@ -168,3 +168,12 @@ Then nothing, for ten minutes. The host might only be rebooting, and re-creating
 After that it is one of two things. If the host came back in time, its OSDs are behind, not empty, and they catch up on the writes they missed. That is `recovering`, and it is usually quick. If it stayed down, its OSDs go `out`, CRUSH gives their PGs new homes, and Ceph copies the data there. That is `backfilling`. It can take hours, and it adds disk and network load the whole time.
 
 The PG states you will see through all of this:
+
+| State | Meaning |
+| :-- | :-- |
+| active+clean | healthy, every copy in place |
+| undersized | fewer copies than the pool is configured for |
+| degraded | some objects do not have all their copies yet |
+| peering | the OSDs are agreeing on the PG's state, and I/O waits |
+| recovering, backfilling | copies are being synchronized or rebuilt |
+| inconsistent | a scrub found copies that do not match each other |
