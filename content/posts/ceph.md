@@ -225,3 +225,5 @@ Then latency. A write is acknowledged only after it has crossed the network to t
 The real price is operations. The [hardware recommendations](https://docs.ceph.com/en/latest/start/hardware-recommendations/) say the network has to carry client traffic plus replication and recovery traffic, and recovery is the one that is easy to forget when sizing. You need at least three nodes and want more. And you need someone who knows what `undersized+degraded` means and what not to do about it. EBS has those people too. You just never meet them.
 
 Object storage is a good first reason to have it. If you already run something that wants S3, [Loki](/loki-production-checklist/) for example, RGW gives it an endpoint inside the cluster.
+
+## Ending notes
