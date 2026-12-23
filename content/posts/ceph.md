@@ -31,7 +31,7 @@ Four kinds of daemon make up the storage cluster itself. OSDs store the data. Mo
 
 You will rarely install any of this by hand. [Rook](https://rook.io/docs/rook/latest-release/Getting-Started/intro/) is the operator that deploys and upgrades Ceph from custom resources, so every one of those daemons is a pod in the `rook-ceph` namespace and the cluster is described in YAML like everything else you run.
 
-With local disks, a pod's data lives on one node, and [the local storage post](/pv-shift/) is about how tightly that ties the pod to the node. If the node dies, the data is stuck on it. With Ceph the data is on several nodes, so the pod starts somewhere else and attaches the same volume. A [StatefulSet](/statefulsets/) on bare metal does not get that from anything else.
+With local disks, a pod's data lives on one node, and [the local storage post](/pv-shift/) is about how tightly that ties the pod to the node. If the node dies, the data is stuck on it. With Ceph the data is on several nodes, so the volume can be attached somewhere else. Local disks cannot give a [StatefulSet](/statefulsets/) that.
 
 ## An OSD is one disk and the daemon in front of it
 
