@@ -179,3 +179,5 @@ The PG states you will see through all of this:
 | inconsistent | a scrub found copies that do not match each other |
 
 `ceph health detail` names the affected PGs, and `ceph pg dump_stuck` lists the ones that have stayed in a bad state.
+
+### Three nodes is the minimum, not the comfortable number
