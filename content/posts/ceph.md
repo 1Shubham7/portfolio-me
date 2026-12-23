@@ -132,3 +132,5 @@ CephFS looks the same from the Kubernetes side. A `CephFilesystem` resource brin
 ## Two questions about every OSD
 
 Ceph tracks two independent facts about each OSD, and they are easy to blur.
+
+Up or down: is it alive? `up` means the daemon is running and reachable. `down` means it is not, because the disk failed, the process crashed or the server is off.
