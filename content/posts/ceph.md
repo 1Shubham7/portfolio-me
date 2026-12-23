@@ -16,3 +16,9 @@ I learned Ceph by asking five questions: what is an OSD, what does Ceph actually
 ## Three things the cloud gave you for free
 
 Ceph takes the disks in a set of ordinary servers and presents them as one storage system. It decides which disks each piece of data lives on, keeps several copies, and makes new copies when a disk or a server dies. It hands that storage out in three shapes, and you already know all three by their AWS names.
+
+| Type | Ceph component | Comparable to | In Kubernetes |
+| :-- | :-- | :-- | :-- |
+| Block | RBD | EBS | ReadWriteOnce PVCs: databases, anything with one writer |
+| File | CephFS | EFS, NFS | ReadWriteMany PVCs: a directory shared by several pods |
+| Object | RGW | S3, with an S3-compatible API | backups, logs, Loki chunks |
