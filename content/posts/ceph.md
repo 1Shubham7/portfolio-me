@@ -143,7 +143,7 @@ In the house, up or down is whether you can open the door to the room right now.
 | down + out | Ceph stopped waiting and is rebuilding its copies elsewhere | a dead disk or server |
 | up + out | healthy, and being emptied | you are removing the disk on purpose |
 
-The gap between the second row and the third is a timer. An OSD that has been `down` for [`mon_osd_down_out_interval`, 600 seconds by default](https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/), is marked `out` by the monitors. So a dying disk goes from up and in, to down and in, and ten minutes later to down and out.
+The gap between the second row and the third is a timer. An OSD that has been `down` for [`mon_osd_down_out_interval`, 600 seconds by default](https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/), is marked `out` by the monitors. A dying disk goes from up and in, to down and in, and ten minutes later to down and out.
 
 `ceph -s` prints the counts on its `osd:` line. This is the services block from the example in [the Ceph monitoring docs](https://docs.ceph.com/en/latest/rados/operations/monitoring/), a three-OSD cluster with nothing wrong:
 
