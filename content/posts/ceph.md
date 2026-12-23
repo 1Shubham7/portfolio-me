@@ -219,3 +219,5 @@ So a dead node is two timelines side by side. Ceph notices in seconds and keeps 
 ## What you pay
 
 Capacity first. Three copies means 30 TB of raw disk is about 10 TB of usable space, and less in practice, because a cluster that has to rebuild a dead node's data needs free room to put it. Erasure coding cuts the overhead, at a cost in CPU and latency.
+
+Then latency. A write is acknowledged only after it has crossed the network to the other copies, and that is slower than a local NVMe drive. It is why databases that replicate themselves, Postgres under CloudNativePG for one, are often given local disks: they already keep copies on other nodes, and Ceph's copies on top buy them little.
