@@ -211,3 +211,5 @@ Once you are sure the node is really powered off, you say so:
 ```bash
 kubectl taint nodes <node> node.kubernetes.io/out-of-service=nodeshutdown:NoExecute
 ```
+
+That force-deletes the pods and detaches their volumes immediately, and the replacements attach the same RBD images on healthy nodes. The "really powered off" part is not a formality. The docs require the node to be shut down or powered off, not in the middle of restarting, and they leave removing the taint to you once the node has recovered.
