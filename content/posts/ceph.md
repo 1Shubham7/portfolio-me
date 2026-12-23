@@ -54,3 +54,5 @@ The explanation that worked for me was moving house. You have 10,000 small items
 - An item is an object, one piece of your data.
 - A box is a PG.
 - A room where boxes are kept is an OSD, one disk.
+
+Ceph also keeps three identical copies of every box, each in a different room. With four rooms and three boxes it could look like this:
