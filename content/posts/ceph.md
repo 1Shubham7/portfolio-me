@@ -201,3 +201,5 @@ The other is capacity. Ceph cares about how full each OSD is, not the cluster av
 If you are rebooting a node on purpose, you do not want the ten-minute timer to fire. `ceph osd set noout` stops OSDs being marked out, and `ceph osd unset noout` puts things back. The [troubleshooting docs](https://docs.ceph.com/en/latest/rados/troubleshooting/troubleshooting-osd/) now recommend flagging only the OSDs you are touching over the cluster-wide flag.
 
 ## The same failure, seen from kubectl
+
+Ceph surviving the node is half the story. The pods that were on the node have their own problem, and it is a Kubernetes problem.
