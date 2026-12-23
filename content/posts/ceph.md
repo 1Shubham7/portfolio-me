@@ -203,3 +203,5 @@ If you are rebooting a node on purpose, you do not want the ten-minute timer to 
 ## The same failure, seen from kubectl
 
 Ceph surviving the node is half the story. The pods that were on the node have their own problem, and it is a Kubernetes problem.
+
+The [node shutdown docs](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/) describe it. When a node goes away without the kubelet getting to shut down cleanly, StatefulSet pods on it are stuck `Terminating`, because the kubelet that would delete them is gone, and the StatefulSet cannot create a new pod with the same name. The VolumeAttachment still points at the dead node, so the volume cannot be attached anywhere else. For a ReadWriteOnce RBD volume this is where a replacement pod shows a Multi-Attach error. Kubernetes is being careful for a good reason: from the control plane a dead node and an unreachable one look the same, and two nodes writing to the same ext4 filesystem is how you lose it.
