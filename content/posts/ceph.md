@@ -67,7 +67,7 @@ Ceph also keeps three identical copies of every box, each in a different room. W
 
 Read across a row: one PG is stored on three OSDs, as three full copies. Read down a column: one OSD holds copies of many different PGs. If OSD 7 dies, PG 1 and PG 3 have each lost a copy and need a new one made somewhere else. PG 2 never had anything on OSD 7 and is not affected.
 
-The boxes exist for the same reason they exist when you move. A cluster can hold hundreds of millions of objects, and the Ceph docs say plainly that [tracking placement per object is computationally expensive](https://docs.ceph.com/en/latest/rados/operations/placement-groups/). So every pool is cut into a fixed number of PGs, each object belongs to exactly one, and replication and recovery are done per PG. Ceph never asks "where are the copies of this object". It asks "where are the copies of this box".
+The boxes exist for the same reason they exist when you move. A cluster can hold hundreds of millions of objects, and the Ceph docs say plainly that [tracking placement per object is computationally expensive](https://docs.ceph.com/en/latest/rados/operations/placement-groups/). So every pool is cut into a set number of PGs, each object belongs to exactly one, and replication and recovery are done per PG. Ceph never asks "where are the copies of this object". It asks "where are the copies of this box".
 
 A pool, since I just used the word, is a logical section of the cluster with its own rules: how many copies, spread across which failure domain. One pool for block volumes and others for CephFS is a typical split.
 
@@ -81,7 +81,7 @@ Two steps, and neither involves asking a server.
 
 First, the object's name is hashed, and the hash [modulo the number of PGs in the pool](https://docs.ceph.com/en/reef/architecture/) gives the PG. Second, an algorithm called CRUSH takes the PG and the cluster map and computes which OSDs hold it, say 3, 7 and 12, picking them so the copies land in different failure domains. With a failure domain of `host`, that means three different servers.
 
-The client does both steps itself. It gets the cluster map from a monitor, does the arithmetic, and talks to the OSD directly. [The CRUSH docs](https://docs.ceph.com/en/latest/rados/operations/crush-map/) put it as clients communicating with OSDs "directly rather than through a centralized server or broker". There is no lookup service in the data path to become the bottleneck. Who "the client" is in a Kubernetes cluster comes up in the next section.
+The client does both steps itself. All it needs is the cluster map, which it gets from a monitor, and then it talks to the OSDs directly. [The CRUSH docs](https://docs.ceph.com/en/latest/rados/operations/crush-map/) put it as clients communicating with OSDs "directly rather than through a centralized server or broker". There is no lookup service in the data path to become the bottleneck. Who "the client" is in a Kubernetes cluster comes up under "What a PVC becomes".
 
 The first OSD in the set is the primary. The client sends the write to it, the primary sends it on to the other two, and it reports success to the client only after it has confirmed the object was stored on them.
 
