@@ -130,3 +130,5 @@ A PVC against that class becomes one RBD image in `replicapool`. The image is th
 CephFS looks the same from the Kubernetes side. A `CephFilesystem` resource brings up the MDS pods, and the StorageClass uses `rook-ceph.cephfs.csi.ceph.com` as its provisioner.
 
 ## Two questions about every OSD
+
+Ceph tracks two independent facts about each OSD, and they are easy to blur.
