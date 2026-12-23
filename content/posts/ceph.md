@@ -37,7 +37,7 @@ With local disks, a pod's data lives on one node, and [the local storage post](/
 
 OSD stands for Object Storage Daemon. It is the process that stores data, and you run one per physical disk, so a node with ten data disks runs ten `ceph-osd` processes. People say "OSD" for the daemon and the disk together, and so will I.
 
-An OSD writes objects to its disk through a backend called BlueStore, which uses the raw block device with no filesystem in between. That is why [Rook's prerequisites](https://rook.io/docs/rook/latest-release/Getting-Started/Prerequisites/prerequisites/) ask for raw devices or partitions with nothing formatted on them. Beyond storing data, an OSD serves client reads and writes, copies data to other OSDs, and takes part in recovery. OSDs also heartbeat each other and report a silent peer to the monitors, which matters later.
+An OSD writes objects to its disk through a backend called BlueStore, which uses the raw block device with no filesystem in between. That is why [Rook's prerequisites](https://rook.io/docs/rook/latest-release/Getting-Started/Prerequisites/prerequisites/) ask for raw devices or partitions with nothing formatted on them. Beyond storing data, an OSD serves client reads and writes and copies data to other OSDs, both for ordinary replication and during recovery. OSDs also heartbeat each other and report a silent peer to the monitors, which matters later.
 
 Under Rook each OSD is its own pod, named `rook-ceph-osd-<id>`. The Ceph CLI lives in the [toolbox](https://rook.io/docs/rook/latest-release/Troubleshooting/ceph-toolbox/), a Deployment called `rook-ceph-tools` that you add from Rook's example manifests:
 
