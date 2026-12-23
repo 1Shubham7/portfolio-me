@@ -38,3 +38,7 @@ OSD stands for Object Storage Daemon. It is the process that stores data, and yo
 An OSD writes objects to its disk through a backend called BlueStore, which uses the raw block device with no filesystem in between. That is why [Rook's prerequisites](https://rook.io/docs/rook/latest-release/Getting-Started/Prerequisites/prerequisites/) ask for raw devices or partitions with nothing formatted on them. Beyond storing data, an OSD serves client reads and writes, copies data to other OSDs, and takes part in recovery. OSDs also heartbeat each other and report a silent peer to the monitors, which matters later.
 
 Under Rook each OSD is its own pod, named `rook-ceph-osd-<id>`. The Ceph CLI lives in the [toolbox](https://rook.io/docs/rook/latest-release/Troubleshooting/ceph-toolbox/), a Deployment called `rook-ceph-tools` that you add from Rook's example manifests:
+
+```bash
+kubectl -n rook-ceph exec -it deploy/rook-ceph-tools -- bash
+```
