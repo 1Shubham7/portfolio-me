@@ -185,3 +185,5 @@ The PG states you will see through all of this:
 With exactly three hosts and a rule that says three copies on three different hosts, there is nowhere to put the third copy when one host dies. The last step cannot rebuild anything. The cluster runs on two copies until the host returns or you replace it. A fourth node, with enough free space to absorb one node's data, is what turns "degraded until a human acts" into "repairs itself".
 
 ### A second failure
+
+If a second host dies before the first is repaired, some PGs are down to one copy. Pools have a setting for this, [`min_size`](https://docs.ceph.com/en/latest/rados/operations/pools/): the number of copies a PG needs before it will do I/O. For a pool of size 3 the default works out to 2. A PG with one copy left stops serving until a second copy exists. Nothing is lost, but an application whose volume has objects in that PG hangs, and a volume of any size has objects in a lot of PGs. Ceph would rather stop than accept writes that live on a single disk. The same docs page warns that `min_size` of 1 in production risks data loss, so resist the urge when everything is hanging.
