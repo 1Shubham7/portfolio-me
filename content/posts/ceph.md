@@ -181,3 +181,5 @@ The PG states you will see through all of this:
 `ceph health detail` names the affected PGs, and `ceph pg dump_stuck` lists the ones that have stayed in a bad state.
 
 ### Three nodes is the minimum, not the comfortable number
+
+With exactly three hosts and a rule that says three copies on three different hosts, there is nowhere to put the third copy when one host dies. The last step cannot rebuild anything. The cluster runs on two copies until the host returns or you replace it. A fourth node, with enough free space to absorb one node's data, is what turns "degraded until a human acts" into "repairs itself".
