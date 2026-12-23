@@ -76,3 +76,5 @@ PG IDs look like `2.1f`, and that was my second question. It is the label on one
 ### How an object finds its box, and the box finds its rooms
 
 Two steps, and neither involves asking a server.
+
+First, the object's name is hashed, and the hash [modulo the number of PGs in the pool](https://docs.ceph.com/en/reef/architecture/) gives the PG. Second, an algorithm called CRUSH takes the PG and the cluster map and computes which OSDs hold it, say 3, 7 and 12, picking them so the copies land in different failure domains. With a failure domain of `host`, that means three different servers.
