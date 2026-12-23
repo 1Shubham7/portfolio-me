@@ -64,3 +64,5 @@ Ceph also keeps three identical copies of every box, each in a different room. W
 | PG 3 | | copy | copy | copy |
 
 Read across a row: one PG is stored on three OSDs, as three full copies. Read down a column: one OSD holds copies of many different PGs. If OSD 7 dies, PG 1 and PG 3 have each lost a copy and need a new one made somewhere else. PG 2 never had anything on OSD 7 and is not affected.
+
+The boxes exist for the same reason they exist when you move. A cluster can hold hundreds of millions of objects, and the Ceph docs say plainly that [tracking placement per object is computationally expensive](https://docs.ceph.com/en/latest/rados/operations/placement-groups/). So every pool is cut into a fixed number of PGs, each object belongs to exactly one, and replication, failover and recovery are all done per PG. Ceph never asks "where are the copies of this object". It asks "where are the copies of this box".
