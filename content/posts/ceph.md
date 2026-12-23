@@ -239,3 +239,5 @@ ceph health detail
 ```
 
 Run them on a healthy cluster first, so you know what normal looks like.
+
+Thanks for your time :)
