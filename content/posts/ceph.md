@@ -12,3 +12,5 @@ cover:
 `kubectl get pvc` says `Bound`, and on a cloud that is where my curiosity always ended. The StorageClass pointed at EBS, the volume followed the pod to whichever node it landed on, and the disks behind it were Amazon's problem. On bare metal there is no EBS. Something has to turn the disks in your servers into volumes that survive a dead node, and the usual answer is Ceph.
 
 I learned Ceph by asking five questions: what is an OSD, what does Ceph actually do, what happens when a server goes down, what is a PG, and what do up, down, in and out mean. I asked them in a worse order than that, and I needed the PG answer twice. This post is those answers, in the order I wish I had asked.
+
+## Three things the cloud gave you for free
