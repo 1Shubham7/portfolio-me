@@ -177,11 +177,11 @@ Now all the pieces are on the table. Assume three copies spread across hosts, an
 
 Detection comes first. The OSDs on the other hosts stop getting heartbeats from the dead ones. After a [grace period of 20 seconds](https://docs.ceph.com/en/latest/rados/configuration/mon-osd-interaction/) they report it, and the monitors mark an OSD down once two OSDs on different hosts have said so. I/O to the affected PGs can pause during this window.
 
-Then failover. For every PG whose primary was on the dead host, a surviving copy takes over as primary. The PGs go through `peering`, where the remaining OSDs agree on the state of the box, and come back `active`. Clients get the new map and carry on. `ceph -s` now says `HEALTH_WARN`, with PGs `undersized` and `degraded`: two copies where the pool wants three.
+Failover is next. For every PG whose primary was on the dead host, a surviving copy takes over as primary. The PGs go through `peering`, where the remaining OSDs agree on the state of the box, and come back `active`. Clients get the new map and carry on. `ceph -s` now says `HEALTH_WARN`, with PGs `undersized` and `degraded`: two copies where the pool wants three.
 
 Then nothing, for ten minutes. The host might only be rebooting, and re-creating all of its data for a machine that is back a few minutes later would be wasted work.
 
-After that it is one of two things. If the host came back in time, its OSDs are behind, not empty, and they catch up on the writes they missed. That is `recovering`, and it is usually quick. If it stayed down, its OSDs go `out`, CRUSH gives their PGs new homes, and Ceph copies the data there. That is `backfilling`. It can take hours, and it adds disk and network load the whole time.
+After that it is one of two things. If the host came back in time, its OSDs still hold their data and normally only need the writes they missed. That is `recovering`, and it is usually quick. If it stayed down, its OSDs go `out`, CRUSH gives their PGs new homes, and Ceph copies the data there. That is `backfilling`. It can take hours, and it adds disk and network load the whole time.
 
 The PG states you will see through all of this:
 
@@ -192,29 +192,36 @@ The PG states you will see through all of this:
 | degraded | some objects do not have all their copies yet |
 | peering | the OSDs are agreeing on the PG's state, and I/O waits |
 | recovering, backfilling | copies are being synchronized or rebuilt |
-| inconsistent | a scrub found copies that do not match each other |
+| inconsistent | a scrub, the routine check in which [OSDs compare their copies of a PG](https://docs.ceph.com/en/reef/architecture/), found a mismatch |
 
 `ceph health detail` names the affected PGs, and `ceph pg dump_stuck` lists the ones that have stayed in a bad state.
 
-### Three nodes is the minimum, not the comfortable number
+### With three nodes, nothing rebuilds
 
-With exactly three hosts and a rule that says three copies on three different hosts, there is nowhere to put the third copy when one host dies. The last step cannot rebuild anything. The cluster runs on two copies until the host returns or you replace it. A fourth node, with enough free space to absorb one node's data, is what turns "degraded until a human acts" into "repairs itself".
+With exactly three hosts and a rule that says three copies on three different hosts, there is nowhere to put the third copy when one host dies. Backfill has no destination. The cluster runs on two copies until the host returns or you replace it. A fourth node, with enough free space to absorb one node's data, is what lets the cluster repair itself without waiting for a human.
 
 ### A second failure
 
-If a second host dies before the first is repaired, some PGs are down to one copy. Pools have a setting for this, [`min_size`](https://docs.ceph.com/en/latest/rados/operations/pools/): the number of copies a PG needs before it will do I/O. For a pool of size 3 the default works out to 2. A PG with one copy left stops serving until a second copy exists. Nothing is lost, but an application whose volume has objects in that PG hangs, and a volume of any size has objects in a lot of PGs. Ceph would rather stop than accept writes that live on a single disk. The same docs page warns that `min_size` of 1 in production risks data loss, so resist the urge when everything is hanging.
+If a second host dies before the first is repaired, some PGs are down to one copy. Pools have a setting for this, [`min_size`](https://docs.ceph.com/en/latest/rados/operations/pools/): the number of copies a PG needs before it will do I/O. For a pool of size 3 the default works out to 2. A PG with one copy left stops serving until a second copy exists. Nothing is lost, but an application whose volume has objects in that PG hangs, and a volume of any size has objects in a lot of PGs. The same docs page warns that `min_size` of 1 in production risks data loss, so resist the urge when everything is hanging.
 
 ### Monitors and full disks
 
 Two more failures, neither of which looks like a dead OSD.
 
-Monitors need a majority. Three monitors survive losing one. Lose two and there is no quorum, and a cluster without quorum stops serving I/O even if every OSD is healthy. That is the reason to run three, on three different nodes.
+Monitors need a majority, so three monitors survive losing one. Lose two and there is no quorum. The remaining monitor [does not even answer `ceph status`](https://docs.ceph.com/en/latest/rados/troubleshooting/troubleshooting-mon/), nothing can agree on a new cluster map, and a client [has to get a current map from a monitor](https://docs.ceph.com/en/reef/architecture/) before it can read or write. Treat it as an outage of the whole cluster, with every OSD healthy. That is the reason to run three, on three different nodes.
 
-The other is capacity. Ceph cares about how full each OSD is, not the cluster average. At [85% an OSD is `nearfull`](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/) and you get a warning. At 90% it stops accepting backfill. At 95% it is `full`, and Ceph blocks writes to every pool that uses it, though reads still work. One overfull OSD can stop writes for everybody. `ceph osd df` shows usage and PG count per OSD, and that is the view to alert on, not the total.
+The other is capacity. Ceph cares about how full each OSD is, not the cluster average. At [85% an OSD is `nearfull`](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/) and you get a warning. At 90% it stops accepting backfill. At 95% it is `full`, and Ceph blocks writes to every pool that uses it, though reads still work. One overfull OSD can stop writes for everybody. `ceph osd df` shows usage and PG count per OSD, and that is the view to alert on.
 
 ### Planned maintenance
 
-If you are rebooting a node on purpose, you do not want the ten-minute timer to fire. `ceph osd set noout` stops OSDs being marked out, and `ceph osd unset noout` puts things back. The [troubleshooting docs](https://docs.ceph.com/en/latest/rados/troubleshooting/troubleshooting-osd/) now recommend flagging only the OSDs you are touching over the cluster-wide flag.
+If you are rebooting a node on purpose, you do not want the ten-minute timer to fire. The [troubleshooting docs](https://docs.ceph.com/en/latest/rados/troubleshooting/troubleshooting-osd/) say the safer approach is to flag only what you are touching. For a whole host, use its name as `ceph osd tree` shows it:
+
+```bash
+ceph osd set-group noout <host>
+ceph osd unset-group noout <host>
+```
+
+For a single OSD it is `ceph osd add-noout osd.7` and `ceph osd rm-noout osd.7`. There is also a cluster-wide `ceph osd set noout`. It works, but it stops every OSD in the cluster being marked out, including one that fails for real while you are busy with the reboot.
 
 ## The same failure, seen from kubectl
 
