@@ -80,3 +80,5 @@ Two steps, and neither involves asking a server.
 First, the object's name is hashed, and the hash [modulo the number of PGs in the pool](https://docs.ceph.com/en/reef/architecture/) gives the PG. Second, an algorithm called CRUSH takes the PG and the cluster map and computes which OSDs hold it, say 3, 7 and 12, picking them so the copies land in different failure domains. With a failure domain of `host`, that means three different servers.
 
 The client does both steps itself. It gets the cluster map from a monitor, does the arithmetic, and talks to the OSD directly. [The CRUSH docs](https://docs.ceph.com/en/latest/rados/operations/crush-map/) put it as clients communicating with OSDs "directly rather than through a centralized server or broker". There is no lookup service in the data path to become the bottleneck.
+
+The first OSD in the set is the primary. The client sends the write to it, the primary sends it on to the other two, and it reports success to the client only after it has confirmed the object was stored on them. A write that returned is a write that exists in every active copy.
