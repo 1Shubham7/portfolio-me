@@ -166,3 +166,5 @@ Then failover. For every PG whose primary was on the dead host, a surviving copy
 Then nothing, for ten minutes. The host might only be rebooting, and re-creating all of its data for a machine that is back a few minutes later would be wasted work.
 
 After that it is one of two things. If the host came back in time, its OSDs are behind, not empty, and they catch up on the writes they missed. That is `recovering`, and it is usually quick. If it stayed down, its OSDs go `out`, CRUSH gives their PGs new homes, and Ceph copies the data there. That is `backfilling`. It can take hours, and it adds disk and network load the whole time.
+
+The PG states you will see through all of this:
