@@ -231,3 +231,9 @@ Object storage is a good first reason to have it. If you already run something t
 An OSD is a disk with a daemon. A PG is a box of objects, kept as three copies on three OSDs, and it is the unit Ceph replicates and repairs. Up or down is whether an OSD is alive, in or out is whether it should hold data, and ten minutes separate the two when something dies. A PVC is an RBD image cut into 4 MB objects spread across the boxes of a pool.
 
 If you have a Rook cluster in front of you, three commands from the toolbox show most of the above:
+
+```bash
+ceph -s
+ceph osd tree
+ceph health detail
+```
