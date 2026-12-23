@@ -122,3 +122,5 @@ parameters:
 reclaimPolicy: Delete
 allowVolumeExpansion: true
 ```
+
+`size: 3` with `failureDomain: host` is the three-copies-in-three-rooms rule, with the extra condition that the three rooms are in three different servers. Rook's page notes the consequence: this sample needs OSDs on at least three different nodes.
