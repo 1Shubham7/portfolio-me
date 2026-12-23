@@ -197,3 +197,5 @@ Monitors need a majority. Three monitors survive losing one. Lose two and there 
 The other is capacity. Ceph cares about how full each OSD is, not the cluster average. At [85% an OSD is `nearfull`](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/) and you get a warning. At 90% it stops accepting backfill. At 95% it is `full`, and Ceph blocks writes to every pool that uses it, though reads still work. One overfull OSD can stop writes for everybody. `ceph osd df` shows usage and PG count per OSD, and that is the view to alert on, not the total.
 
 ### Planned maintenance
+
+If you are rebooting a node on purpose, you do not want the ten-minute timer to fire. `ceph osd set noout` stops OSDs being marked out, and `ceph osd unset noout` puts things back. The [troubleshooting docs](https://docs.ceph.com/en/latest/rados/troubleshooting/troubleshooting-osd/) now recommend flagging only the OSDs you are touching over the cluster-wide flag.
