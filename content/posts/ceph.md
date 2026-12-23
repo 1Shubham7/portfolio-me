@@ -82,3 +82,5 @@ First, the object's name is hashed, and the hash [modulo the number of PGs in th
 The client does both steps itself. It gets the cluster map from a monitor, does the arithmetic, and talks to the OSD directly. [The CRUSH docs](https://docs.ceph.com/en/latest/rados/operations/crush-map/) put it as clients communicating with OSDs "directly rather than through a centralized server or broker". There is no lookup service in the data path to become the bottleneck.
 
 The first OSD in the set is the primary. The client sends the write to it, the primary sends it on to the other two, and it reports success to the client only after it has confirmed the object was stored on them. A write that returned is a write that exists in every active copy.
+
+### How many boxes
