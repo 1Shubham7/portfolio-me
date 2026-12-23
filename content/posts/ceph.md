@@ -93,7 +93,7 @@ Too few PGs and data spreads unevenly across disks. Too many and the OSDs spend 
 
 ## What a PVC becomes
 
-With the vocabulary in place, the Kubernetes side is short. Rook's [block storage example](https://rook.io/docs/rook/latest-release/Storage-Configuration/Block-Storage-RBD/block-storage/) is a pool and a StorageClass that points at it. Here it is with the CSI secret parameters and image options trimmed out; take those from Rook's page:
+Rook's [block storage example](https://rook.io/docs/rook/latest-release/Storage-Configuration/Block-Storage-RBD/block-storage/) is a pool and a StorageClass that points at it. Here it is with the CSI secret parameters and image options trimmed out; take those from Rook's page:
 
 ```yaml
 apiVersion: ceph.rook.io/v1
@@ -122,9 +122,9 @@ allowVolumeExpansion: true
 
 `size: 3` with `failureDomain: host` is the three-copies-in-three-rooms rule, with the extra condition that the three rooms are in three different servers. Rook's page notes the consequence: this sample needs OSDs on at least three different nodes.
 
-A PVC against that class becomes one RBD image in `replicapool`. The image is [thin-provisioned](https://docs.ceph.com/en/latest/rbd/) and is not stored as one blob: it is [split across many objects, 4 MB each by default](https://docs.ceph.com/en/latest/man/8/rbd/). Each of those objects hashes to its own PG. So a 100Gi volume is not "on" three disks. Its pieces are scattered over the PGs of the pool, and through them over the OSDs, which is why losing one disk costs many volumes a little and no volume everything.
+A PVC against that class becomes one RBD image in `replicapool`. The image is [thin-provisioned](https://docs.ceph.com/en/latest/rbd/) and [split across many objects, 4 MB each by default](https://docs.ceph.com/en/latest/man/8/rbd/). Each of those objects hashes to its own PG. So a 100Gi volume is not "on" three disks. Its pieces are scattered over the PGs of the pool, and through them over the OSDs, which is why losing one disk costs many volumes a little and no volume everything.
 
-Between the PVC and the image sits Ceph CSI, which the Rook operator [enables automatically](https://rook.io/docs/rook/latest-release/Storage-Configuration/Ceph-CSI/ceph-csi-drivers/) as two sets of pods. The provisioner pods answer the PVC by creating the image. The node plugin is a DaemonSet, and when a pod that uses the volume is scheduled, it [maps the image as a block device on that worker node](https://docs.ceph.com/en/latest/rbd/rbd-kubernetes/). A Linux host uses an RBD image through the kernel module, unless the StorageClass sets [`mounter: rbd-nbd`](https://github.com/ceph/ceph-csi/blob/devel/docs/rbd/deploy.md). So the client from the previous section is the node. The kernel on the machine where your pod runs is what fetches the cluster map, runs CRUSH and opens connections to the OSDs.
+Between the PVC and the image sits Ceph CSI, which the Rook operator [enables automatically](https://rook.io/docs/rook/latest-release/Storage-Configuration/Ceph-CSI/ceph-csi-drivers/) as two sets of pods. The provisioner pods answer the PVC by creating the image. The node plugin is a [DaemonSet](https://github.com/ceph/ceph-csi/blob/devel/docs/rbd/deploy.md), and when a pod that uses the volume is scheduled, it [maps the image as a block device on that worker node](https://docs.ceph.com/en/latest/rbd/rbd-kubernetes/). A Linux host uses an RBD image through the kernel module, unless the StorageClass sets `mounter: rbd-nbd`. So the client from the previous section is the node. The kernel on the machine where your pod runs is what fetches the cluster map, runs CRUSH and opens connections to the OSDs.
 
 ## Up or down, in or out
 
