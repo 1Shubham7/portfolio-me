@@ -160,3 +160,5 @@ ceph osd in 7
 Now all the pieces are on the table. Assume three copies spread across hosts, and one host loses power.
 
 Detection comes first. The OSDs on the other hosts stop getting heartbeats from the dead ones. After a [grace period of 20 seconds](https://docs.ceph.com/en/latest/rados/configuration/mon-osd-interaction/) they report it, and the monitors mark an OSD down once two OSDs on different hosts have said so. I/O to the affected PGs can pause during this window.
+
+Then failover. For every PG whose primary was on the dead host, a surviving copy takes over as primary. The PGs go through `peering`, where the remaining OSDs agree on the state of the box, and come back `active`. Clients get the new map and carry on. `ceph -s` now says `HEALTH_WARN`, with PGs `undersized` and `degraded`: two copies where the pool wants three.
