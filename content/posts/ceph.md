@@ -24,3 +24,5 @@ Ceph takes the disks in a set of ordinary servers and presents them as one stora
 | Object | RGW | S3, with an S3-compatible API | backups, logs, Loki chunks |
 
 Underneath, all three are the same thing: objects stored on OSDs. An RBD volume is a pile of objects, a CephFS file is a pile of objects, and an S3 object is, less surprisingly, also objects.
+
+Four kinds of daemon do the work. OSDs store the data. Monitors (MON) hold the [master copy of the cluster map](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/), the document that says which daemons exist and which are alive, and they agree on it by majority. Managers (MGR) serve metrics and the dashboard. Metadata servers (MDS) exist only if you use CephFS.
