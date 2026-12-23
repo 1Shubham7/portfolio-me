@@ -217,3 +217,5 @@ That force-deletes the pods and detaches their volumes immediately, and the repl
 So a dead node is two timelines side by side. Ceph notices in seconds and keeps serving the data. Kubernetes waits for you.
 
 ## What you pay
+
+Capacity first. Three copies means 30 TB of raw disk is about 10 TB of usable space, and less in practice, because a cluster that has to rebuild a dead node's data needs free room to put it. Erasure coding cuts the overhead, at a cost in CPU and latency.
