@@ -171,7 +171,7 @@ You can also set in and out by hand, with `ceph osd out 7` and `ceph osd in 7`.
 
 ## A server goes down
 
-Now all the pieces are on the table. Assume three copies spread across hosts, and one host loses power.
+Assume three copies spread across hosts, and one host loses power.
 
 Detection comes first. The OSDs on the other hosts stop getting heartbeats from the dead ones. After a [grace period of 20 seconds](https://docs.ceph.com/en/latest/rados/configuration/mon-osd-interaction/) they report it, and the monitors mark an OSD down once two OSDs on different hosts have said so. I/O to the affected PGs can pause during this window.
 
@@ -200,15 +200,13 @@ With exactly three hosts and a rule that says three copies on three different ho
 
 ### A second failure
 
-If a second host dies before the first is repaired, some PGs are down to one copy. Pools have a setting for this, [`min_size`](https://docs.ceph.com/en/latest/rados/operations/pools/): the number of copies a PG needs before it will do I/O. For a pool of size 3 the default works out to 2. A PG with one copy left stops serving until a second copy exists. Nothing is lost, but an application whose volume has objects in that PG hangs, and a volume of any size has objects in a lot of PGs. The same docs page warns that `min_size` of 1 in production risks data loss, so resist the urge when everything is hanging.
+If a second host dies before the first is repaired, some PGs are down to one copy. Pools have a setting for this, [`min_size`](https://docs.ceph.com/en/latest/rados/operations/pools/): the number of copies a PG needs before it will do I/O. For a pool of size 3 the [default works out to 2](https://docs.ceph.com/en/latest/rados/configuration/pool-pg-config-ref/). A PG with one copy left stops serving until a second copy exists. Nothing is lost, but an application whose volume has objects in that PG hangs, and a volume of any size has objects in a lot of PGs. The pools page warns that `min_size` of 1 in production risks data loss, so resist the urge when everything is hanging.
 
 ### Monitors and full disks
 
-Two more failures, neither of which looks like a dead OSD.
-
 Monitors need a majority, so three monitors survive losing one. Lose two and there is no quorum. The remaining monitor [does not even answer `ceph status`](https://docs.ceph.com/en/latest/rados/troubleshooting/troubleshooting-mon/), nothing can agree on a new cluster map, and a client [has to get a current map from a monitor](https://docs.ceph.com/en/reef/architecture/) before it can read or write. Treat it as an outage of the whole cluster, with every OSD healthy. That is the reason to run three, on three different nodes.
 
-The other is capacity. Ceph cares about how full each OSD is, not the cluster average. At [85% an OSD is `nearfull`](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/) and you get a warning. At 90% it stops accepting backfill. At 95% it is `full`, and Ceph blocks writes to every pool that uses it, though reads still work. One overfull OSD can stop writes for everybody. `ceph osd df` shows usage and PG count per OSD, and that is the view to alert on.
+The other failure that does not look like a dead OSD is capacity. Ceph cares about how full each OSD is, not the cluster average. At [85% an OSD is `nearfull`](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/) and you get a warning. At 90% it stops accepting backfill. At 95% it is `full`, and Ceph blocks writes to every pool that uses it, though reads still work. One overfull OSD can stop writes for everybody. `ceph osd df` shows usage and PG count per OSD, and that is the view to alert on.
 
 ### Planned maintenance
 
