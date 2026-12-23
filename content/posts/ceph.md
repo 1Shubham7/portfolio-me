@@ -138,3 +138,10 @@ Up or down: is it alive? `up` means the daemon is running and reachable. `down` 
 In or out: should it hold data? `in` means CRUSH assigns PGs to it. `out` means CRUSH does not, and whatever it held gets moved or rebuilt on other OSDs.
 
 In the house, up or down is whether you can open the door to the room right now. In or out is whether the room is on the list of places to put boxes.
+
+| State | What it means | When you see it |
+| :-- | :-- | :-- |
+| up + in | working and holding data | normal |
+| down + in | not responding, but Ceph expects it back, so nothing is rebuilt | a reboot, or the first minutes after a failure |
+| down + out | Ceph stopped waiting and is rebuilding its copies elsewhere | a dead disk or server |
+| up + out | healthy, and being emptied | you are removing the disk on purpose |
