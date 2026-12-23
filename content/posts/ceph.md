@@ -149,3 +149,8 @@ In the house, up or down is whether you can open the door to the room right now.
 The gap between the second row and the third is a timer. An OSD that has been `down` for [`mon_osd_down_out_interval`, 600 seconds by default](https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/), is marked `out` by the monitors. So a dying disk goes from up and in, to down and in, and ten minutes later to down and out.
 
 `ceph -s` gives the count in one line of the form `12 osds: 11 up, 12 in`. Read that as: one OSD has died, and Ceph has not started rebuilding its data yet. `ceph osd tree` shows the same per OSD, grouped by host, with `up` or `down` in the STATUS column and a REWEIGHT of 0 for an OSD that is out. You can also set the second fact by hand:
+
+```bash
+ceph osd out 7
+ceph osd in 7
+```
