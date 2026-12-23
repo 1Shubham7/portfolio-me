@@ -42,3 +42,5 @@ Under Rook each OSD is its own pod, named `rook-ceph-osd-<id>`. The Ceph CLI liv
 ```bash
 kubectl -n rook-ceph exec -it deploy/rook-ceph-tools -- bash
 ```
+
+Every `ceph` command in this post is run from that shell.
