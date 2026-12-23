@@ -259,7 +259,7 @@ Ceph is worth its cost when the workload cannot replicate itself: a single-insta
 
 ## Ending notes
 
-An OSD is a disk with a daemon. A PG is a box of objects, kept as three copies on three OSDs, and it is the unit Ceph replicates and repairs. Up or down is whether an OSD is alive, in or out is whether it should hold data, and ten minutes separate the two when something dies. A PVC is an RBD image cut into 4 MB objects spread across the boxes of a pool.
+Ceph gives bare metal what the cloud hands you: a volume that follows the pod to another node, a shared filesystem, an S3 endpoint. In exchange you have to be able to read its state, and most of that is two ideas. A PG is the unit Ceph replicates and repairs, so health is reported in PGs. And an OSD being `down` is a different fact from it being `out`, with ten minutes between the two. When a node dies, Ceph looks after the data, and the pods are still yours to move.
 
 If you have a Rook cluster in front of you, three commands from the toolbox show most of the above:
 
