@@ -156,3 +156,5 @@ ceph osd in 7
 ```
 
 ## A server goes down
+
+Now all the pieces are on the table. Assume three copies spread across hosts, and one host loses power.
