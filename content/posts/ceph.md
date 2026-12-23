@@ -14,3 +14,5 @@ cover:
 I learned Ceph by asking five questions: what is an OSD, what does Ceph actually do, what happens when a server goes down, what is a PG, and what do up, down, in and out mean. I asked them in a worse order than that, and I needed the PG answer twice. This post is those answers, in the order I wish I had asked.
 
 ## Three things the cloud gave you for free
+
+Ceph takes the disks in a set of ordinary servers and presents them as one storage system. It decides which disks each piece of data lives on, keeps several copies, and makes new copies when a disk or a server dies. It hands that storage out in three shapes, and you already know all three by their AWS names.
