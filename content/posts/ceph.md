@@ -68,3 +68,5 @@ Read across a row: one PG is stored on three OSDs, as three full copies. Read do
 The boxes exist for the same reason they exist when you move. A cluster can hold hundreds of millions of objects, and the Ceph docs say plainly that [tracking placement per object is computationally expensive](https://docs.ceph.com/en/latest/rados/operations/placement-groups/). So every pool is cut into a fixed number of PGs, each object belongs to exactly one, and replication, failover and recovery are all done per PG. Ceph never asks "where are the copies of this object". It asks "where are the copies of this box".
 
 A pool, since I just used the word, is a logical section of the cluster with its own rules: how many copies, spread across which failure domain. One pool for block volumes and others for CephFS is a typical split.
+
+### What 2.1f means
