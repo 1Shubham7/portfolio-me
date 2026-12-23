@@ -145,13 +145,17 @@ In the house, up or down is whether you can open the door to the room right now.
 
 The gap between the second row and the third is a timer. An OSD that has been `down` for [`mon_osd_down_out_interval`, 600 seconds by default](https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/), is marked `out` by the monitors. So a dying disk goes from up and in, to down and in, and ten minutes later to down and out.
 
-`ceph osd stat` prints the counts on one line, and `ceph -s` carries the same counts in its `osd:` line. The same docs page gives the form:
+`ceph -s` prints the counts on its `osd:` line. This is the services block from the example in [the Ceph monitoring docs](https://docs.ceph.com/en/latest/rados/operations/monitoring/), a three-OSD cluster with nothing wrong:
 
 ```
-x osds: y up (since <time>), z in (since <time>); epoch: eNNNN
+services:
+  mon: 3 daemons, quorum a,b,c (age 2h)
+  mgr: x(active, since 2h), standbys: y
+  mds: 1/1 daemons up, 2 standby
+  osd: 3 osds: 3 up (since 2h), 3 in (since 2h)
 ```
 
-If that reads 12 osds, 11 up and 12 in, one OSD has died and Ceph has not started rebuilding its data yet. `ceph osd tree` shows the same per OSD, grouped by host. This is the docs' own example, with one OSD down:
+If the last line read 12 osds, 11 up and 12 in, one OSD would have died and Ceph would not have started rebuilding its data yet. `ceph osd tree` shows the same per OSD, grouped by host. This is the docs' own example, with one OSD down:
 
 ```
 ID  CLASS  WEIGHT   TYPE NAME       STATUS  REWEIGHT  PRI-AFF
@@ -161,7 +165,7 @@ ID  CLASS  WEIGHT   TYPE NAME       STATUS  REWEIGHT  PRI-AFF
  1    ssd  1.00000          osd.1     down   1.00000  1.00000
 ```
 
-[NEED: real output of `ceph -s`, `ceph osd tree` and `ceph pg map` from a cluster you can reach, to replace the three examples quoted from the Ceph docs. Delete this marker if you have none.]
+[NEED: real output of `ceph -s`, `ceph osd tree` and `ceph pg map 2.1f` from a cluster you can reach, to replace the two examples quoted from the Ceph docs and to show the `up` and `acting` sets. Delete this marker if you have none.]
 
 You can also set in and out by hand, with `ceph osd out 7` and `ceph osd in 7`.
 
