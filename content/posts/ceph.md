@@ -191,3 +191,5 @@ If a second host dies before the first is repaired, some PGs are down to one cop
 ### Monitors and full disks
 
 Two more failures, neither of which looks like a dead OSD.
+
+Monitors need a majority. Three monitors survive losing one. Lose two and there is no quorum, and a cluster without quorum stops serving I/O even if every OSD is healthy. That is the reason to run three, on three different nodes.
