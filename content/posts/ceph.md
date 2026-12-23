@@ -154,3 +154,5 @@ The gap between the second row and the third is a timer. An OSD that has been `d
 ceph osd out 7
 ceph osd in 7
 ```
+
+## A server goes down
