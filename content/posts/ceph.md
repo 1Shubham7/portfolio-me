@@ -155,7 +155,7 @@ services:
   osd: 3 osds: 3 up (since 2h), 3 in (since 2h)
 ```
 
-If the last line read 12 osds, 11 up and 12 in, one OSD would have died and Ceph would not have started rebuilding its data yet. `ceph osd tree` shows the same per OSD, grouped by host. This is the docs' own example, with one OSD down:
+If the last line read 12 osds, 11 up and 12 in, one OSD would have died and Ceph would not have started rebuilding its data yet. `ceph osd tree` shows the same per OSD, grouped by host. This one is from [the docs page on monitoring OSDs and PGs](https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/), with one OSD down:
 
 ```
 ID  CLASS  WEIGHT   TYPE NAME       STATUS  REWEIGHT  PRI-AFF
