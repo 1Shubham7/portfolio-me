@@ -132,11 +132,11 @@ A PVC against that class becomes one RBD image in `replicapool`. The image is [t
 
 Between the PVC and the image sits Ceph CSI, which the Rook operator [enables automatically](https://rook.io/docs/rook/latest-release/Storage-Configuration/Ceph-CSI/ceph-csi-drivers/) as two sets of pods. The provisioner pods answer the PVC by creating the image. The node plugin is a DaemonSet, and when a pod that uses the volume is scheduled, it [maps the image as a block device on that worker node](https://docs.ceph.com/en/latest/rbd/rbd-kubernetes/). A Linux host uses an RBD image through the kernel module, unless the StorageClass sets [`mounter: rbd-nbd`](https://github.com/ceph/ceph-csi/blob/devel/docs/rbd/deploy.md). So the client from the previous section is the node. The kernel on the machine where your pod runs is what fetches the cluster map, runs CRUSH and opens connections to the OSDs.
 
-## Two questions about every OSD
+## Up or down, in or out
 
-Ceph tracks two independent facts about each OSD, and they are easy to blur.
+Every OSD has two states at once, and they are easy to blur.
 
-Up or down: is it alive? `up` means the daemon is running and reachable. `down` means it is not, because the disk failed, the process crashed or the server is off.
+Up or down: is it alive? `up` means the daemon is running and reachable. `down` means it is not, usually a failed disk, a crashed process or a server that is off.
 
 In or out: should it hold data? `in` means CRUSH assigns PGs to it. `out` means CRUSH does not, and whatever it held gets moved or rebuilt on other OSDs.
 
@@ -151,12 +151,25 @@ In the house, up or down is whether you can open the door to the room right now.
 
 The gap between the second row and the third is a timer. An OSD that has been `down` for [`mon_osd_down_out_interval`, 600 seconds by default](https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/), is marked `out` by the monitors. So a dying disk goes from up and in, to down and in, and ten minutes later to down and out.
 
-`ceph -s` gives the count in one line of the form `12 osds: 11 up, 12 in`. Read that as: one OSD has died, and Ceph has not started rebuilding its data yet. `ceph osd tree` shows the same per OSD, grouped by host, with `up` or `down` in the STATUS column and a REWEIGHT of 0 for an OSD that is out. You can also set the second fact by hand:
+`ceph osd stat` prints the counts on one line, and `ceph -s` carries the same counts in its `osd:` line. The same docs page gives the form:
 
-```bash
-ceph osd out 7
-ceph osd in 7
 ```
+x osds: y up (since <time>), z in (since <time>); epoch: eNNNN
+```
+
+If that reads 12 osds, 11 up and 12 in, one OSD has died and Ceph has not started rebuilding its data yet. `ceph osd tree` shows the same per OSD, grouped by host. This is the docs' own example, with one OSD down:
+
+```
+ID  CLASS  WEIGHT   TYPE NAME       STATUS  REWEIGHT  PRI-AFF
+-1         2.00000  root default
+-3         2.00000      host node1
+ 0    ssd  1.00000          osd.0       up   1.00000  1.00000
+ 1    ssd  1.00000          osd.1     down   1.00000  1.00000
+```
+
+[NEED: real output of `ceph -s`, `ceph osd tree` and `ceph pg map` from a cluster you can reach, to replace the three examples quoted from the Ceph docs. Delete this marker if you have none.]
+
+You can also set in and out by hand, with `ceph osd out 7` and `ceph osd in 7`.
 
 ## A server goes down
 
