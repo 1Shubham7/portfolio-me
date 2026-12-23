@@ -44,3 +44,5 @@ kubectl -n rook-ceph exec -it deploy/rook-ceph-tools -- bash
 ```
 
 Every `ceph` command in this post is run from that shell.
+
+## A PG is a box of data, not a group of disks
