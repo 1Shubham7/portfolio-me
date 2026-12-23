@@ -116,7 +116,7 @@ apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: rook-ceph-block
-# the prefix is the operator's namespace, not a fixed string
+# the prefix is the namespace the Rook operator runs in
 provisioner: rook-ceph.rbd.csi.ceph.com
 parameters:
   clusterID: rook-ceph
@@ -128,9 +128,9 @@ allowVolumeExpansion: true
 
 `size: 3` with `failureDomain: host` is the three-copies-in-three-rooms rule, with the extra condition that the three rooms are in three different servers. Rook's page notes the consequence: this sample needs OSDs on at least three different nodes.
 
-A PVC against that class becomes one RBD image in `replicapool`. The image is thin-provisioned and is not stored as one blob: it is [split across many objects, 4 MB each by default](https://docs.ceph.com/en/latest/man/8/rbd/). Each of those objects hashes to its own PG. So a 100Gi volume is not "on" three disks. Its pieces are scattered over the PGs of the pool, and through them over the OSDs, which is why losing one disk costs many volumes a little and no volume everything.
+A PVC against that class becomes one RBD image in `replicapool`. The image is [thin-provisioned](https://docs.ceph.com/en/latest/rbd/) and is not stored as one blob: it is [split across many objects, 4 MB each by default](https://docs.ceph.com/en/latest/man/8/rbd/). Each of those objects hashes to its own PG. So a 100Gi volume is not "on" three disks. Its pieces are scattered over the PGs of the pool, and through them over the OSDs, which is why losing one disk costs many volumes a little and no volume everything.
 
-CephFS looks the same from the Kubernetes side. A `CephFilesystem` resource brings up the MDS pods, and the StorageClass uses `rook-ceph.cephfs.csi.ceph.com` as its provisioner.
+Between the PVC and the image sits Ceph CSI, which the Rook operator [enables automatically](https://rook.io/docs/rook/latest-release/Storage-Configuration/Ceph-CSI/ceph-csi-drivers/) as two sets of pods. The provisioner pods answer the PVC by creating the image. The node plugin is a DaemonSet, and when a pod that uses the volume is scheduled, it [maps the image as a block device on that worker node](https://docs.ceph.com/en/latest/rbd/rbd-kubernetes/). A Linux host uses an RBD image through the kernel module, unless the StorageClass sets [`mounter: rbd-nbd`](https://github.com/ceph/ceph-csi/blob/devel/docs/rbd/deploy.md). So the client from the previous section is the node. The kernel on the machine where your pod runs is what fetches the cluster map, runs CRUSH and opens connections to the OSDs.
 
 ## Two questions about every OSD
 
