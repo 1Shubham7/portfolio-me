@@ -32,3 +32,5 @@ You will rarely install any of this by hand. [Rook](https://rook.io/docs/rook/la
 Here is why you would want it. With local disks, a pod's data lives on one node, and [the local storage post](/pv-shift/) is about how tightly that ties the pod to the node. If the node dies, the data is stuck on it. With Ceph the data is on several nodes, so the pod starts somewhere else and attaches the same volume. That is the one property a [StatefulSet](/statefulsets/) on bare metal is missing.
 
 ## An OSD is one disk and the daemon in front of it
+
+OSD stands for Object Storage Daemon. It is the process that stores data, and you run one per physical disk, so a node with ten data disks runs ten `ceph-osd` processes. People say "OSD" for the daemon and the disk together, and so will I.
