@@ -86,3 +86,8 @@ The first OSD in the set is the primary. The client sends the write to it, the p
 ### How many boxes
 
 Too few PGs and data spreads unevenly across disks. Too many and the OSDs spend memory and CPU tracking them. You mostly do not choose: the PG autoscaler is on by default for new pools and adjusts the count for you. The target it works toward is a number of PG copies per OSD, `mon_target_pg_per_osd`, which was [100 through the Squid release](https://docs.ceph.com/en/squid/rados/configuration/pool-pg-config-ref/) and is listed as [200 in the current reference](https://docs.ceph.com/en/latest/rados/configuration/pool-pg-config-ref/).
+
+```bash
+ceph osd pool autoscale-status
+ceph pg map 2.1f
+```
