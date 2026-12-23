@@ -22,3 +22,5 @@ Ceph takes the disks in a set of ordinary servers and presents them as one stora
 | Block | RBD | EBS | ReadWriteOnce PVCs: databases, anything with one writer |
 | File | CephFS | EFS, NFS | ReadWriteMany PVCs: a directory shared by several pods |
 | Object | RGW | S3, with an S3-compatible API | backups, logs, Loki chunks |
+
+Underneath, all three are the same thing: objects stored on OSDs. An RBD volume is a pile of objects, a CephFS file is a pile of objects, and an S3 object is, less surprisingly, also objects.
