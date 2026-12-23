@@ -177,3 +177,5 @@ The PG states you will see through all of this:
 | peering | the OSDs are agreeing on the PG's state, and I/O waits |
 | recovering, backfilling | copies are being synchronized or rebuilt |
 | inconsistent | a scrub found copies that do not match each other |
+
+`ceph health detail` names the affected PGs, and `ceph pg dump_stuck` lists the ones that have stayed in a bad state.
