@@ -227,3 +227,5 @@ The real price is operations. The [hardware recommendations](https://docs.ceph.c
 Object storage is a good first reason to have it. If you already run something that wants S3, [Loki](/loki-production-checklist/) for example, RGW gives it an endpoint inside the cluster.
 
 ## Ending notes
+
+An OSD is a disk with a daemon. A PG is a box of objects, kept as three copies on three OSDs, and it is the unit Ceph replicates and repairs. Up or down is whether an OSD is alive, in or out is whether it should hold data, and ten minutes separate the two when something dies. A PVC is an RBD image cut into 4 MB objects spread across the boxes of a pool.
