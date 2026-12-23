@@ -223,3 +223,5 @@ Capacity first. Three copies means 30 TB of raw disk is about 10 TB of usable sp
 Then latency. A write is acknowledged only after it has crossed the network to the other copies, and that is slower than a local NVMe drive. It is why databases that replicate themselves, Postgres under CloudNativePG for one, are often given local disks: they already keep copies on other nodes, and Ceph's copies on top buy them little.
 
 The real price is operations. The [hardware recommendations](https://docs.ceph.com/en/latest/start/hardware-recommendations/) say the network has to carry client traffic plus replication and recovery traffic, and recovery is the one that is easy to forget when sizing. You need at least three nodes and want more. And you need someone who knows what `undersized+degraded` means and what not to do about it. EBS has those people too. You just never meet them.
+
+Object storage is a good first reason to have it. If you already run something that wants S3, [Loki](/loki-production-checklist/) for example, RGW gives it an endpoint inside the cluster.
