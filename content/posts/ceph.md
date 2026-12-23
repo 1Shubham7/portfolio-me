@@ -97,3 +97,28 @@ The first shows each pool's PG count and what the autoscaler would change. The s
 ## What a PVC becomes
 
 With the vocabulary in place, the Kubernetes side is short. Rook's [block storage example](https://rook.io/docs/rook/latest-release/Storage-Configuration/Block-Storage-RBD/block-storage/) is a pool and a StorageClass that points at it. Here it is with the CSI secret parameters and image options trimmed out; take those from Rook's page:
+
+```yaml
+apiVersion: ceph.rook.io/v1
+kind: CephBlockPool
+metadata:
+  name: replicapool
+  namespace: rook-ceph
+spec:
+  failureDomain: host
+  replicated:
+    size: 3
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: rook-ceph-block
+# the prefix is the operator's namespace, not a fixed string
+provisioner: rook-ceph.rbd.csi.ceph.com
+parameters:
+  clusterID: rook-ceph
+  pool: replicapool
+  csi.storage.k8s.io/fstype: ext4
+reclaimPolicy: Delete
+allowVolumeExpansion: true
+```
