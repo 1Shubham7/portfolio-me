@@ -259,7 +259,7 @@ Ceph is worth its cost when the workload cannot replicate itself: a single-insta
 
 ## Ending notes
 
-Ceph gives bare metal what the cloud hands you: a volume that follows the pod to another node, a shared filesystem, an S3 endpoint. In exchange you have to be able to read its state, and most of that is two ideas. A PG is the unit Ceph replicates and repairs, so health is reported in PGs. And an OSD being `down` is a different fact from it being `out`, with ten minutes between the two. When a node dies, Ceph looks after the data, and the pods are still yours to move.
+Ceph gives bare metal the three things the cloud hands you for free. In exchange you have to be able to read its state, and most of that is two ideas. A PG is the unit Ceph replicates and repairs, so health is reported in PGs. And an OSD being `down` is a different fact from it being `out`, with ten minutes between the two. When a node dies, Ceph looks after the data, and the pods are still yours to move.
 
 If you have a Rook cluster in front of you, three commands from the toolbox show most of the above:
 
