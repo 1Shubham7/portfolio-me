@@ -30,3 +30,5 @@ Four kinds of daemon do the work. OSDs store the data. Monitors (MON) hold the [
 You will rarely install any of this by hand. [Rook](https://rook.io/docs/rook/latest-release/Getting-Started/intro/) is the operator that deploys, configures and upgrades Ceph from custom resources, so every one of those daemons is a pod in the `rook-ceph` namespace and the cluster is described in YAML like everything else you run.
 
 Here is why you would want it. With local disks, a pod's data lives on one node, and [the local storage post](/pv-shift/) is about how tightly that ties the pod to the node. If the node dies, the data is stuck on it. With Ceph the data is on several nodes, so the pod starts somewhere else and attaches the same volume. That is the one property a [StatefulSet](/statefulsets/) on bare metal is missing.
+
+## An OSD is one disk and the daemon in front of it
