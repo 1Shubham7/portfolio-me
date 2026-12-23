@@ -72,3 +72,5 @@ A pool, since I just used the word, is a logical section of the cluster with its
 ### What 2.1f means
 
 PG IDs look like `2.1f`, and that was my second question. It is the label on one box: [the pool number, a period, and a hexadecimal number](https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/). `2` is the pool. `1f` is the PG's number inside that pool, and 1f in hex is 31. So `2.1f` is box 31 in pool 2. You will mostly meet these in `ceph health detail`, when Ceph names the PG that has a problem.
+
+### How an object finds its box, and the box finds its rooms
