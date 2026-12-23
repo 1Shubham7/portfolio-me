@@ -93,3 +93,5 @@ ceph pg map 2.1f
 ```
 
 The first shows each pool's PG count and what the autoscaler would change. The second prints the OSDs holding one PG, as an `up` set and an `acting` set: where CRUSH says the PG should be, and which OSDs are serving it right now.
+
+## What a PVC becomes
