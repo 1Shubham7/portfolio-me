@@ -62,3 +62,5 @@ Ceph also keeps three identical copies of every box, each in a different room. W
 | PG 1 | copy | copy | copy | |
 | PG 2 | copy | | copy | copy |
 | PG 3 | | copy | copy | copy |
+
+Read across a row: one PG is stored on three OSDs, as three full copies. Read down a column: one OSD holds copies of many different PGs. If OSD 7 dies, PG 1 and PG 3 have each lost a copy and need a new one made somewhere else. PG 2 never had anything on OSD 7 and is not affected.
