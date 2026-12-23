@@ -136,3 +136,5 @@ Ceph tracks two independent facts about each OSD, and they are easy to blur.
 Up or down: is it alive? `up` means the daemon is running and reachable. `down` means it is not, because the disk failed, the process crashed or the server is off.
 
 In or out: should it hold data? `in` means CRUSH assigns PGs to it. `out` means CRUSH does not, and whatever it held gets moved or rebuilt on other OSDs.
+
+In the house, up or down is whether you can open the door to the room right now. In or out is whether the room is on the list of places to put boxes.
