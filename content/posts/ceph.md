@@ -26,3 +26,5 @@ Ceph takes the disks in a set of ordinary servers and presents them as one stora
 Underneath, all three are the same thing: objects stored on OSDs. An RBD volume is a pile of objects, a CephFS file is a pile of objects, and an S3 object is, less surprisingly, also objects.
 
 Four kinds of daemon do the work. OSDs store the data. Monitors (MON) hold the [master copy of the cluster map](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/), the document that says which daemons exist and which are alive, and they agree on it by majority. Managers (MGR) serve metrics and the dashboard. Metadata servers (MDS) exist only if you use CephFS.
+
+You will rarely install any of this by hand. [Rook](https://rook.io/docs/rook/latest-release/Getting-Started/intro/) is the operator that deploys, configures and upgrades Ceph from custom resources, so every one of those daemons is a pod in the `rook-ceph` namespace and the cluster is described in YAML like everything else you run.
