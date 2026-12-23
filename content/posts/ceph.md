@@ -128,3 +128,5 @@ allowVolumeExpansion: true
 A PVC against that class becomes one RBD image in `replicapool`. The image is thin-provisioned and is not stored as one blob: it is [split across many objects, 4 MB each by default](https://docs.ceph.com/en/latest/man/8/rbd/). Each of those objects hashes to its own PG. So a 100Gi volume is not "on" three disks. Its pieces are scattered over the PGs of the pool, and through them over the OSDs, which is why losing one disk costs many volumes a little and no volume everything.
 
 CephFS looks the same from the Kubernetes side. A `CephFilesystem` resource brings up the MDS pods, and the StorageClass uses `rook-ceph.cephfs.csi.ceph.com` as its provisioner.
+
+## Two questions about every OSD
