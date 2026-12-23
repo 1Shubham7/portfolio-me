@@ -206,7 +206,7 @@ If a second host dies before the first is repaired, some PGs are down to one cop
 
 Monitors need a majority, so three monitors survive losing one. Lose two and there is no quorum. The remaining monitor [does not even answer `ceph status`](https://docs.ceph.com/en/latest/rados/troubleshooting/troubleshooting-mon/), nothing can agree on a new cluster map, and a client [has to get a current map from a monitor](https://docs.ceph.com/en/reef/architecture/) before it can read or write. Treat it as an outage of the whole cluster, with every OSD healthy. That is the reason to run three, on three different nodes.
 
-The other failure that does not look like a dead OSD is capacity. Ceph cares about how full each OSD is, not the cluster average. At [85% an OSD is `nearfull`](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/) and you get a warning. At 90% it stops accepting backfill. At 95% it is `full`, and Ceph blocks writes to every pool that uses it, though reads still work. One overfull OSD can stop writes for everybody. `ceph osd df` shows usage and PG count per OSD, and that is the view to alert on.
+Capacity is the other way to stop a cluster whose OSDs are all up. Ceph cares about how full each OSD is, not the cluster average. At [85% an OSD is `nearfull`](https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/) and you get a warning. At 90% it stops accepting backfill. At 95% it is `full`, and Ceph blocks writes to every pool that uses it, though reads still work. One overfull OSD can stop writes for everybody. `ceph osd df` shows usage and PG count per OSD, and that is the view to alert on.
 
 ### Planned maintenance
 
