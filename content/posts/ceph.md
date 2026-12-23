@@ -158,3 +158,5 @@ ceph osd in 7
 ## A server goes down
 
 Now all the pieces are on the table. Assume three copies spread across hosts, and one host loses power.
+
+Detection comes first. The OSDs on the other hosts stop getting heartbeats from the dead ones. After a [grace period of 20 seconds](https://docs.ceph.com/en/latest/rados/configuration/mon-osd-interaction/) they report it, and the monitors mark an OSD down once two OSDs on different hosts have said so. I/O to the affected PGs can pause during this window.
