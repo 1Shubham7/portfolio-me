@@ -227,17 +227,23 @@ For a single OSD it is `ceph osd add-noout osd.7` and `ceph osd rm-noout osd.7`.
 
 Ceph surviving the node is half the story. The pods that were on the node have their own problem, and it is a Kubernetes problem.
 
-The [node shutdown docs](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/) describe it. When a node goes away without the kubelet getting to shut down cleanly, StatefulSet pods on it are stuck `Terminating`, because the kubelet that would delete them is gone, and the StatefulSet cannot create a new pod with the same name. The VolumeAttachment still points at the dead node, so the volume cannot be attached anywhere else. For a ReadWriteOnce RBD volume this is where a replacement pod shows a Multi-Attach error. Kubernetes is being careful for a good reason: from the control plane a dead node and an unreachable one look the same, and two nodes writing to the same ext4 filesystem is how you lose it.
+Kubernetes is slower to react, and on purpose. The controller manager allows a node [50 seconds of silence by default](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/) (`--node-monitor-grace-period`) before it marks it unhealthy and the `node.kubernetes.io/unreachable` taint goes on. Every pod gets [an automatic toleration for that taint with `tolerationSeconds=300`](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/), so pods stay bound to the dead node for five more minutes. Only then are they deleted, and the deletion cannot finish, because the kubelet that would confirm it is off. They sit in `Terminating`.
 
-Once you are sure the node is really powered off, you say so:
+What you see next depends on what owns the pod.
+
+A Deployment's ReplicaSet creates a replacement as soon as the old pod is terminating. The new pod is scheduled on a healthy node and stays in `ContainerCreating`, because the VolumeAttachment for its ReadWriteOnce volume still points at the dead node. `kubectl describe pod` shows a `FailedAttachVolume` warning that starts with `Multi-Attach error` and says the volume is already used by the old pod; [the attach/detach controller](https://github.com/kubernetes/kubernetes/blob/release-1.34/pkg/controller/volume/attachdetach/reconciler/reconciler.go) writes it. This one clears without you. The [node shutdown docs](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/) say that when a pod deletion "has not succeeded for 6 minutes" and the node is unhealthy, Kubernetes force detaches the volume. Add up the defaults and the replacement gets its volume about twelve minutes after the power went.
+
+A StatefulSet gets no such rescue. The same page says its pods are stuck terminating because "the StatefulSet cannot create a new pod with the same name" while the old one exists, and that if the node never comes back they stay "stuck in terminating status on the shutdown node forever". There is no replacement pod, so there is no Multi-Attach event either. You see one pod in `Terminating` and nothing else. The six-minute detach does not help, since there is no new pod to attach the volume to.
+
+Kubernetes is being careful for a good reason: from the control plane a dead node and an unreachable one look the same, and two nodes writing to the same ext4 filesystem is how you lose it. Once you are sure the node is really powered off, you say so:
 
 ```bash
 kubectl taint nodes <node> node.kubernetes.io/out-of-service=nodeshutdown:NoExecute
 ```
 
-That force-deletes the pods and detaches their volumes immediately, and the replacements attach the same RBD images on healthy nodes. The "really powered off" part is not a formality. The docs require the node to be shut down or powered off, not in the middle of restarting, and they leave removing the taint to you once the node has recovered.
+That force-deletes the pods and detaches their volumes immediately, and the replacements attach the same RBD images on healthy nodes. The "really powered off" part is not a formality. The docs require the node to be shut down or powered off, and a node in the middle of restarting does not count. They also leave removing the taint to you once the node has recovered.
 
-So a dead node is two timelines side by side. Ceph notices in seconds and keeps serving the data. Kubernetes waits for you.
+So the two systems run on different clocks. Ceph marks the OSDs down after about 20 seconds and keeps serving the data from the other copies. Kubernetes, on defaults, takes about twelve minutes to give a Deployment's replacement pod its volume, and a StatefulSet's pod does not move until you tell it the node is off.
 
 ## What you pay
 
