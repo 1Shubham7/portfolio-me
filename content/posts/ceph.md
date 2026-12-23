@@ -89,13 +89,7 @@ The first OSD in the set is the primary. The client sends the write to it, the p
 
 Too few PGs and data spreads unevenly across disks. Too many and the OSDs spend memory and CPU tracking them. You mostly do not choose: the PG autoscaler is on by default for new pools and adjusts the count for you. The target it works toward is a number of PG copies per OSD, `mon_target_pg_per_osd`, which was [100 through the Squid release](https://docs.ceph.com/en/squid/rados/configuration/pool-pg-config-ref/) and is listed as [200 in the development docs](https://docs.ceph.com/en/latest/rados/configuration/pool-pg-config-ref/).
 
-`ceph osd pool autoscale-status` shows each pool's PG count and what the autoscaler would change. `ceph pg map 2.1f` prints the OSDs holding one PG. The Ceph docs give the shape of its output as:
-
-```
-osdmap eNNN pg {raw-pg-num} ({pg-num}) -> up [0,1,2] acting [0,1,2]
-```
-
-The `up` set is where CRUSH says the PG should be, and the `acting` set is the OSDs serving it right now.
+`ceph osd pool autoscale-status` shows each pool's PG count and what the autoscaler would change. `ceph pg map 2.1f` prints the OSDs holding one PG, as two lists. The `up` set is where CRUSH says the PG should be, and the `acting` set is the OSDs serving it right now.
 
 ## What a PVC becomes
 
