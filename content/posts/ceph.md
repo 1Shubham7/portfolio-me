@@ -48,3 +48,5 @@ Every `ceph` command in this post is run from that shell.
 ## A PG is a box of data, not a group of disks
 
 This is the part I did not get the first time. I read "placement group", saw it listed next to three OSD numbers, and asked whether a PG was a collection of OSDs or of physical disks. It is neither. A PG is a collection of data. The disks are where the collection is kept.
+
+The explanation that worked for me was moving house. You have 10,000 small items. You do not write down where each spoon is. You pack everything into 128 numbered boxes and keep track of the boxes.
