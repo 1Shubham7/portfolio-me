@@ -213,3 +213,5 @@ kubectl taint nodes <node> node.kubernetes.io/out-of-service=nodeshutdown:NoExec
 ```
 
 That force-deletes the pods and detaches their volumes immediately, and the replacements attach the same RBD images on healthy nodes. The "really powered off" part is not a formality. The docs require the node to be shut down or powered off, not in the middle of restarting, and they leave removing the taint to you once the node has recovered.
+
+So a dead node is two timelines side by side. Ceph notices in seconds and keeps serving the data. Kubernetes waits for you.
