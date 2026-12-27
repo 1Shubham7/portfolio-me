@@ -249,8 +249,6 @@ The real price is operations. The [hardware recommendations](https://docs.ceph.c
 
 So I would not make Ceph the default answer to "we have stateful pods". Look at what the pods are first. A database that replicates itself, Postgres under CloudNativePG for one, already keeps copies on other nodes and [promotes one of them when the primary fails](https://github.com/cloudnative-pg/cloudnative-pg/blob/main/docs/src/failover.md). Putting it on Ceph means paying the network hop on every write and storing three copies of each of its replicas, to buy a property it had. On a three-node cluster where databases like that are the only stateful workload, I would give them local disks and not run Ceph at all.
 
-[NEED: confirm the paragraph above is your view: on three nodes with only self-replicating databases, local disks and no Ceph. Rewrite or delete it if not.]
-
 Ceph is worth its cost when the workload cannot replicate itself: a single-instance application whose PVC has to follow it to another node, anything that needs ReadWriteMany, and S3. If you already run something that wants object storage, [Loki](/loki-production-checklist/) for example, RGW gives it an endpoint inside the cluster, and that is a good first reason to install it.
 
 ## Ending notes
