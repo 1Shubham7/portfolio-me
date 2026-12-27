@@ -163,8 +163,6 @@ ID  CLASS  WEIGHT   TYPE NAME       STATUS  REWEIGHT  PRI-AFF
  1    ssd  1.00000          osd.1     down   1.00000  1.00000
 ```
 
-[NEED: real output of `ceph -s`, `ceph osd tree` and `ceph pg map 2.1f` from a cluster you can reach, to replace the two examples quoted from the Ceph docs and to show the `up` and `acting` sets. Delete this marker if you have none.]
-
 You can also set in and out by hand, with `ceph osd out 7` and `ceph osd in 7`.
 
 ## A server goes down
