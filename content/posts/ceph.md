@@ -2,7 +2,7 @@
 title: "Ceph for Kubernetes Engineers"
 description: "On a cloud, a PVC turns into an EBS volume and you never ask how. On bare metal somebody has to be EBS, and that somebody is usually Ceph, run by Rook. What an OSD is, why a placement group is a box of data and not a group of disks, what up, down, in and out mean, what a PVC becomes inside Ceph, what happens minute by minute when a server dies and how that looks from kubectl, and what you pay for all of it."
 dateString: December 2026
-draft: true
+draft: false
 tags: ["Ceph", "Kubernetes", "Storage", "Rook", "DevOps", "SRE"]
 weight: 2
 cover:
@@ -10,8 +10,6 @@ cover:
 ---
 
 `kubectl get pvc` says `Bound`, and on a cloud that is where the question ends. The StorageClass points at EBS, the volume follows the pod to whichever node it lands on, and the disks behind it are Amazon's problem. On bare metal there is no EBS. Something has to turn the disks in your servers into volumes that survive a dead node, and the usual answer is Ceph.
-
-[NEED: one sentence on where you run or plan to run Ceph, for example Hetzner dedicated servers, if that is true of you. Delete this marker otherwise.]
 
 I learned Ceph by asking five questions: what is an OSD, what does Ceph actually do, what happens when a server goes down, what is a PG, and what do up, down, in and out mean. That is the order I asked them in, and it is the wrong one. I got to dead servers before I knew what a PG was, and then I needed the PG explained twice. This post is those answers, in the order I wish I had asked.
 
@@ -165,8 +163,6 @@ ID  CLASS  WEIGHT   TYPE NAME       STATUS  REWEIGHT  PRI-AFF
  1    ssd  1.00000          osd.1     down   1.00000  1.00000
 ```
 
-[NEED: real output of `ceph -s`, `ceph osd tree` and `ceph pg map 2.1f` from a cluster you can reach, to replace the two examples quoted from the Ceph docs and to show the `up` and `acting` sets. Delete this marker if you have none.]
-
 You can also set in and out by hand, with `ceph osd out 7` and `ceph osd in 7`.
 
 ## A server goes down
@@ -252,8 +248,6 @@ Writes are slower too. One is acknowledged only after it has crossed the network
 The real price is operations. The [hardware recommendations](https://docs.ceph.com/en/latest/start/hardware-recommendations/) say the network has to carry client traffic plus replication and recovery traffic, and recovery is the one that is easy to forget when sizing. You need at least three nodes and want four. And you need someone who knows what `undersized+degraded` means and what not to do about it. EBS has those people too. You just never meet them.
 
 So I would not make Ceph the default answer to "we have stateful pods". Look at what the pods are first. A database that replicates itself, Postgres under CloudNativePG for one, already keeps copies on other nodes and [promotes one of them when the primary fails](https://github.com/cloudnative-pg/cloudnative-pg/blob/main/docs/src/failover.md). Putting it on Ceph means paying the network hop on every write and storing three copies of each of its replicas, to buy a property it had. On a three-node cluster where databases like that are the only stateful workload, I would give them local disks and not run Ceph at all.
-
-[NEED: confirm the paragraph above is your view: on three nodes with only self-replicating databases, local disks and no Ceph. Rewrite or delete it if not.]
 
 Ceph is worth its cost when the workload cannot replicate itself: a single-instance application whose PVC has to follow it to another node, anything that needs ReadWriteMany, and S3. If you already run something that wants object storage, [Loki](/loki-production-checklist/) for example, RGW gives it an endpoint inside the cluster, and that is a good first reason to install it.
 
