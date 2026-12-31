@@ -299,3 +299,12 @@ error[E103]: unhandled fallible assignment
 ```
 
 VRL will not let you call a function that can fail without saying what happens when it does. `parsed.level` might be undefined, so `downcase` might fail, so it refuses. The error tells you the fix, which I appreciated. The working version:
+
+```
+parsed, err = parse_regex(.log, r'^\S+ (?P<level>[A-Z]+) .*order_id=(?P<order_id>[A-Z]+-\d+)')
+if err == null {
+  .level = downcase!(parsed.level)
+  .order_id = parsed.order_id
+}
+.
+```
