@@ -310,3 +310,5 @@ if err == null {
 ```
 
 The lone `.` on the last line returns the event. There is a test endpoint, `POST /api/default/functions/test`, and I ran the function through it before saving. The matching line gained `level: "error"` and `order_id: "ORD-4002"`. A line that said `no structure here` passed through untouched, which is what the `if err == null` is for.
+
+## The pipeline that emptied its source
