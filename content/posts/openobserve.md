@@ -242,3 +242,7 @@ I have a guess about the cause and it is a weak one. The pods were `1/1` two sec
 ## Organizations, and the org I did not mean to create
 
 Organizations are O2's tenants, and the open source image let me create a second one. The first try failed on the name:
+
+```json
+{"code":400,"message":"Only alphanumeric characters (A-Z, a-z, 0-9), spaces, and underscores are allowed"}
+```
