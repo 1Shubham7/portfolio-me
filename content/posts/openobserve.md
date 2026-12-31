@@ -147,3 +147,5 @@ order_id     Utf8
 retry_count  Int64
 service      Utf8
 ```
+
+![The payments stream detail panel listing nine fields with their types, and message marked as a full text search field](/blog/openobserve/step2-schema.jpg)
