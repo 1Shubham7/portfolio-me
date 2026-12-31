@@ -220,3 +220,5 @@ Then I ran the same query repeatedly: `SELECT order_id, message FROM "payments" 
 | 00:18:16 | Rollout complete, both pods `Running 1/1`, age 3s. Query returned 0 rows, HTTP 200, no error |
 | 00:18:18 | ingester-0 logs `Found 4 wal files to replay` |
 | 00:18:20 | 5 rows |
+
+The replay, from ingester-0, trimmed to three of its lines:
