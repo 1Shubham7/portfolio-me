@@ -180,3 +180,7 @@ The first query on the Logs page. I took this screenshot at the end of the lab, 
 ## Where the bytes go
 
 The O2 image has no shell:
+
+```
+exec: "ls": executable file not found in $PATH
+```
