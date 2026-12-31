@@ -422,3 +422,5 @@ It compounds. One of the demo app's INFO lines, for `ORD-7002`, existed twice af
 On a three-node lab that is a curiosity. On a real cluster it means a collector rollout re-sends whatever is still on each node's disk, and O2 stored the copies as new records. Before running this chart for real I would give the receiver checkpoint storage, which the default install does not.
 
 ### A wrong password, and everything stays green
+
+I wanted to see what a broken credential looks like from the outside. Baseline lag between the app's newest line and O2 was 10 seconds. At 08:11:32 UTC I upgraded the collector with a wrong password in the Authorization header.
