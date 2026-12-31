@@ -418,3 +418,5 @@ The `helm upgrade` that added the recombine restarted the agent pods, and afterw
 The rendered agent config explains it. The `filelog` receiver has `start_at: beginning`, and there is no `file_storage` extension anywhere in the config. [The receiver's README](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver) says that without a storage extension it keeps its offsets in memory only. A new agent pod reads every file under `/var/log/pods` from the first byte and ships it all again.
 
 It compounds. One of the demo app's INFO lines, for `ORD-7002`, existed twice after this restart and three times after the next restart that was able to deliver anything.
+
+On a three-node lab that is a curiosity. On a real cluster it means a collector rollout re-sends whatever is still on each node's disk, and O2 stored the copies as new records. Before running this chart for real I would give the receiver checkpoint storage, which the default install does not.
