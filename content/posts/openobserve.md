@@ -340,3 +340,5 @@ With a real-time pipeline on a stream, a record goes where the destination nodes
 What I object to is the reply. `{"name":"payments_raw","successful":2,"failed":0}` reads as "two records stored in payments_raw", and anything checking only that will believe the raw stream is being fed.
 
 ## The collector chart
+
+So far everything was `curl`. For real pod logs there is `openobserve/openobserve-collector`, chart 0.12.1. It does not deploy collectors directly. It creates `OpenTelemetryCollector` custom resources, and the OpenTelemetry operator turns those into workloads, so the prerequisites are cert-manager and the operator (the README uses v1.13.1 and v0.161.0).
