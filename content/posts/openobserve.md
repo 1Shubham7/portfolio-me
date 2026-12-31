@@ -50,3 +50,7 @@ There are two charts. `openobserve/openobserve-standalone` is one StatefulSet po
 Read its values file before you install it anywhere that matters. It ships a default root password, `Complexpass#123`, and it has `ZO_TELEMETRY: "true"` pointing at `https://e1.zinclabs.dev`. I overrode both.
 
 The HA chart, `openobserve/openobserve`, is a different animal. Its defaults, all in [its values file](https://github.com/openobserve/openobserve-helm-chart/blob/main/charts/openobserve/values.yaml), are `ZO_LOCAL_MODE: "false"`, `ZO_META_STORE: postgres`, and NATS as both cluster coordinator and queue store. Three more of its defaults decide your afternoon:
+
+- `enterprise.enabled: true`. I set it to `false` to get the open source image, `o2cr.ai/openobserve/openobserve:v1.3.0`.
+- `postgres.enabled: true`, which needs the CloudNativePG operator installed first. The chart README names cnpg-1.30.0.
+- Bundled NATS with three replicas, and bundled MinIO switched off.
