@@ -66,3 +66,5 @@ The lab had no object storage, so I had turned on `minio.enabled: true`. The pul
 ```
 unexpected status from HEAD request to https://quay.io/v2/minio/minio/manifests/RELEASE.2023-02-10T18-48-39Z: 401 Unauthorized
 ```
+
+That is not a credentials problem on my side. `docker manifest inspect` said "no such manifest" for that tag, for `quay.io/minio/minio:latest`, and for the `quay.io/minio/mc` tag the chart uses. The chart offers a switch for a component whose image cannot be pulled.
