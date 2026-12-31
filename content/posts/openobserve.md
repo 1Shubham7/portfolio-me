@@ -412,3 +412,5 @@ A line that starts with a timestamp begins a new record, and anything else is gl
 Those two operators are not the whole values file. Helm replaces lists whole, so to add two entries to `operators` I had to repeat the chart's entire list, parsers and all, with mine in the middle. That copy is now mine to keep in step with the chart.
 
 ### A collector restart re-reads every file
+
+The `helm upgrade` that added the recombine restarted the agent pods, and afterwards the counts were off. The `cert-manager` namespace had gone from 126 records to 252, with 126 distinct bodies. Every line, twice.
