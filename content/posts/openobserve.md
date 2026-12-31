@@ -26,3 +26,5 @@ That was one of eight things that surprised me. I wanted real output behind ever
 The lab: a laptop with 12 cores and 31 GB of RAM, Docker 29.10.2, kind v0.29.0 with node image `kindest/node:v1.33.1`, one control plane and two workers, Helm v3.20.1. All the data is fake, including the bank.
 
 ## The vocabulary, translated
+
+Most of O2's nouns have a Loki or Elasticsearch counterpart. One of them has a counterpart with the same name that means something else.
