@@ -56,3 +56,5 @@ The HA chart, `openobserve/openobserve`, is a different animal. Its defaults, al
 - Bundled NATS with three replicas, and bundled MinIO switched off.
 
 The storage rule will sound familiar from [the Loki checklist](/loki-production-checklist/). In HA mode the Parquet files have to be in object storage that every node can reach, and the PVCs that remain are not a substitute for it. The ingesters keep their WAL on one. The queriers and the scheduler keep a disk cache on theirs. NATS JetStream, Postgres and MinIO each have their own.
+
+The first HA install failed, and it failed for two reasons at once. Nine minutes in, `helm --wait` gave up with `context deadline exceeded`. The MinIO pod was in `ImagePullBackOff` and the O2 pods were restarting in a loop.
