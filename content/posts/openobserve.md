@@ -297,3 +297,5 @@ error[E103]: unhandled fallible assignment
   │   this expression is fallible because at least one argument's type cannot be verified to be valid
   │   update the expression to be infallible by adding a `!`: `downcase!(parsed.level)`
 ```
+
+VRL will not let you call a function that can fail without saying what happens when it does. `parsed.level` might be undefined, so `downcase` might fail, so it refuses. The error tells you the fix, which I appreciated. The working version:
