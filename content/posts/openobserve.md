@@ -88,3 +88,5 @@ The O2 pods were dying of something else, and that one was my own doing. I had s
 ```
 [COORDINATOR] Failed to init coordinator events: Error# jetstream error: no suitable peers for placement, insufficient storage (code 400, error code 10005)
 ```
+
+There was nothing to gain from 1Gi anyway. kind's local-path provisioner does not reserve space, so a 20Gi claim costs nothing until something is written. I put the default back.
