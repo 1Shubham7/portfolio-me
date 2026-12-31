@@ -465,3 +465,5 @@ config:
 ```
 
 Applying it was a `helm upgrade`, which rolled the O2 pods. After that the destination saved.
+
+The alert is a scheduled SQL query, created with `POST /api/v2/default/alerts`. I got the request shapes from O2's own OpenAPI document, which it serves at `/api-doc/openapi.json`. The parts of the body that matter:
