@@ -372,3 +372,5 @@ Not every record got them. 406 records in that same count had no `k8s_namespace_
 The Streams page at the end of the lab, about nine hours after the collector went in. By then the `default` stream had 944,130 records.
 
 A detail I liked: the `filelog` receiver excludes `/var/log/pods/*/openobserve-ingester/*.log`, so the ingester's own logs are not shipped back into it.
+
+One chart, and logs, metrics and events are all there with Kubernetes metadata attached. As a first day, that is very good. The next three sections are the fine print.
