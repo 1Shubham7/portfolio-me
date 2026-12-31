@@ -328,3 +328,5 @@ The warning at the bottom of that screenshot is the canvas telling me a node can
 The function nodes are labelled `[RAF]`, run after flattening. The node dialog also offers RBF, run before flattening. Saved, it shows up as a real-time pipeline in state Active:
 
 ![The pipelines list showing one active real-time pipeline on payments_raw](/blog/openobserve/step8-pipeline-saved.jpg)
+
+Then the test from the top of this post. Two lines to `payments_raw`, each carrying `card_number: "4111-1111-1111-1111"`, and the reply naming `payments_raw` with `successful: 2`.
