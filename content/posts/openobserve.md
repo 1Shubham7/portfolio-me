@@ -168,3 +168,5 @@ SELECT * FROM "payments" WHERE match_all('declined');
 SELECT histogram(_timestamp, '1 minute') AS ts, count(*) AS total
 FROM "payments" GROUP BY ts ORDER BY ts;
 ```
+
+The second returned info 3, error 1, warn 1. `match_all` is the full-text search, the nearest thing to a Loki line filter, and it looks in the stream's full-text fields. `message` is one of them by default. `histogram` is what you would reach for where LogQL has `count_over_time`, and its buckets come back in UTC.
