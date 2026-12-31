@@ -463,3 +463,5 @@ The HA chart's values list four settings for it: `ZO_SSRF_ALLOW_LOOPBACK`, `ZO_S
 config:
   ZO_SSRF_ALLOWED_HOSTS: "webhook-receiver.demo.svc.cluster.local"
 ```
+
+Applying it was a `helm upgrade`, which rolled the O2 pods. After that the destination saved.
