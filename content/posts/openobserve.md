@@ -54,3 +54,5 @@ The HA chart, `openobserve/openobserve`, is a different animal. Its defaults, al
 - `enterprise.enabled: true`. I set it to `false` to get the open source image, `o2cr.ai/openobserve/openobserve:v1.3.0`.
 - `postgres.enabled: true`, which needs the CloudNativePG operator installed first. The chart README names cnpg-1.30.0.
 - Bundled NATS with three replicas, and bundled MinIO switched off.
+
+The storage rule will sound familiar from [the Loki checklist](/loki-production-checklist/). In HA mode the Parquet files have to be in object storage that every node can reach, and the PVCs that remain are not a substitute for it. The ingesters keep their WAL on one. The queriers and the scheduler keep a disk cache on theirs. NATS JetStream, Postgres and MinIO each have their own.
