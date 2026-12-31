@@ -282,3 +282,5 @@ The isolation is real. The same stream name, `payments`, in two orgs stayed sepa
 The accidental org bit me once more. Later I saved a function in the UI while the org dropdown was still on it, and from `default` the function did not exist. Functions, pipelines and streams all belong to an org. When something you just saved is missing, look at the dropdown in the top right before anything else.
 
 ## Parsing with VRL
+
+Not everything arrives as JSON. I sent plain text lines as a single field, `log`, to a new stream, `payments_raw`:
