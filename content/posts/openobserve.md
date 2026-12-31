@@ -512,3 +512,5 @@ Elasticsearch users will recognise this from the bulk API, which also answers 20
 ## Ending notes
 
 Looking back, four of the surprises are the same surprise. A write to an org that did not exist: 200. A write to a stream whose pipeline had lost its default destination: 200, naming the source. A write of data too old to keep: 200. A search while the ingesters were restarting: 200, zero rows. The first three are O2 doing what it was built to do, and two of them are in the docs. The fourth was a wrong answer for a few seconds. In all four the status code was no help. With this system you read the body.
+
+The full list, for anyone about to do the same install:
