@@ -408,3 +408,5 @@ The fix lives in the collector, as it does with any backend. In the agent's `fil
 A line that starts with a timestamp begins a new record, and anything else is glued to the one before it. Afterwards the ERROR record's `body` held the whole trace, and a query for records matching both `SocketTimeoutException` and `ERROR` returned the full event.
 
 ![One expanded record on the Logs page whose body holds the ERROR line and the whole stack trace, followed by the k8s fields](/blog/openobserve/step10-recombined-trace.jpg)
+
+Those two operators are not the whole values file. Helm replaces lists whole, so to add two entries to `operators` I had to repeat the chart's entire list, parsers and all, with mine in the middle. That copy is now mine to keep in step with the chart.
