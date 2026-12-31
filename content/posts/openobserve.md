@@ -44,3 +44,5 @@ Most of O2's nouns have a Loki or Elasticsearch counterpart. One of them has a c
 The stream row is the one to slow down on. In Loki a stream is one combination of label values, and you spend real effort keeping the number of them small. In O2 a stream is a table you name in the ingest URL. `payments` is a stream. Every pod log in my cluster ended up in one stream called `default`, with the pod name as an ordinary column.
 
 ## One pod first, then the HA chart
+
+There are two charts. `openobserve/openobserve-standalone` is one StatefulSet pod with one PVC: `ZO_LOCAL_MODE: "true"`, storage on disk, metadata in SQLite, `ZO_NODE_ROLE: all`. It was up in about 90 seconds, and it is the right way to check that the thing runs at all.
