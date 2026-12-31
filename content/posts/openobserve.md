@@ -48,3 +48,5 @@ The stream row is the one to slow down on. In Loki a stream is one combination o
 There are two charts. `openobserve/openobserve-standalone` is one StatefulSet pod with one PVC: `ZO_LOCAL_MODE: "true"`, storage on disk, metadata in SQLite, `ZO_NODE_ROLE: all`. It was up in about 90 seconds, and it is the right way to check that the thing runs at all.
 
 Read its values file before you install it anywhere that matters. It ships a default root password, `Complexpass#123`, and it has `ZO_TELEMETRY: "true"` pointing at `https://e1.zinclabs.dev`. I overrode both.
+
+The HA chart, `openobserve/openobserve`, is a different animal. Its defaults, all in [its values file](https://github.com/openobserve/openobserve-helm-chart/blob/main/charts/openobserve/values.yaml), are `ZO_LOCAL_MODE: "false"`, `ZO_META_STORE: postgres`, and NATS as both cluster coordinator and queue store. Three more of its defaults decide your afternoon:
