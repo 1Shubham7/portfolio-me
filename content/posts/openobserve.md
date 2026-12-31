@@ -490,3 +490,5 @@ At 08:19:02 I sent four error logs. At 08:20:40 the receiver printed:
 ```json
 {"alert":"payments_error_count","stream":"payments","org":"default","operator":">=","threshold":"1","count":"1","window_start":"2026-12-29T08:15:00","window_end":"2026-12-29T08:20:00","rows":"errors=4"}
 ```
+
+The keys are mine, from the template. `count` is what I called `{alert_count}`, and `rows` is `{rows}`. `{alert_count}` is the number of rows the query returned, and the `HAVING` query returns one row, so `count` came through as 1, not 4. The number I cared about is in `rows`, by way of the row template. In Prometheus the alert expression's value is the value. Here, put what you need into the row template.
