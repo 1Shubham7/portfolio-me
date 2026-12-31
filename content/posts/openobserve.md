@@ -276,3 +276,5 @@ Two organizations with the same name, one of them made by a wrong path segment i
 This is documented, and it is narrower than it looks. [The organizations page](https://openobserve.ai/docs/user-guide/identity-and-access-management/organizations/) names the switch, `ZO_CREATE_ORG_THROUGH_INGESTION`, which is on by default, and says only the root user can create an org this way. A non-root user is supposed to get a 401. Every request in this lab was made as root, so the root case is the only one I can vouch for. If your shippers have their own accounts, test it with one of them.
 
 Loki also creates a tenant the first time you write to it. The difference is that Loki has no "create tenant" call to give you the idea that tenants are things you create. O2 has one, it hands back an identifier, and root writing to an identifier O2 has never seen makes another org anyway.
+
+The isolation is real. The same stream name, `payments`, in two orgs stayed separate: `default` had checkout 8 and crashtest 5, and the org I created on purpose had fraud-scoring 2.
