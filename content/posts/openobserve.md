@@ -84,3 +84,7 @@ The access key and secret go under `auth.ZO_S3_ACCESS_KEY` and `auth.ZO_S3_SECRE
 ### NATS wants the disk it asked for
 
 The O2 pods were dying of something else, and that one was my own doing. I had shrunk the JetStream PVC from the chart's 20Gi to 1Gi. A router pod's log had the panic:
+
+```
+[COORDINATOR] Failed to init coordinator events: Error# jetstream error: no suitable peers for placement, insufficient storage (code 400, error code 10005)
+```
