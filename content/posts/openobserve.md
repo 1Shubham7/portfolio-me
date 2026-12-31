@@ -332,3 +332,5 @@ The function nodes are labelled `[RAF]`, run after flattening. The node dialog a
 Then the test from the top of this post. Two lines to `payments_raw`, each carrying `card_number: "4111-1111-1111-1111"`, and the reply naming `payments_raw` with `successful: 2`.
 
 `payments_clean` had two rows with `level` and `order_id` and no `card_number`. The field is in neither stream's schema. That is what I built the pipeline for, and it worked.
+
+`payments_raw` had zero new rows. It still held the three lines from before the pipeline existed and nothing else.
