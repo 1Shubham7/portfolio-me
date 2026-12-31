@@ -334,3 +334,5 @@ Then the test from the top of this post. Two lines to `payments_raw`, each carry
 `payments_clean` had two rows with `level` and `order_id` and no `card_number`. The field is in neither stream's schema. That is what I built the pipeline for, and it worked.
 
 `payments_raw` had zero new rows. It still held the three lines from before the pipeline existed and nothing else.
+
+With a real-time pipeline on a stream, a record goes where the destination nodes say and nowhere else. Mine had one destination, so the record went to one place. For card numbers that is the right outcome, because a raw copy would still have them in it. But I got there by losing a node I did not know mattered.
