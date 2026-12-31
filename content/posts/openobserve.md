@@ -60,3 +60,5 @@ The storage rule will sound familiar from [the Loki checklist](/loki-production-
 The first HA install failed, and it failed for two reasons at once. Nine minutes in, `helm --wait` gave up with `context deadline exceeded`. The MinIO pod was in `ImagePullBackOff` and the O2 pods were restarting in a loop.
 
 ### The bundled MinIO image is gone
+
+The lab had no object storage, so I had turned on `minio.enabled: true`. The pull error:
