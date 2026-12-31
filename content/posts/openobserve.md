@@ -1,0 +1,10 @@
+---
+title: "Moving from Loki to OpenObserve: What I Loved and What Bit Me"
+description: "OpenObserve v1.3.0 in HA mode on a three-node kind cluster, from someone who runs Loki and Prometheus. A failed install with two causes, where the bytes go between the WAL and the bucket, what happens when both ingesters are killed, VRL pipelines, the OTel collector chart, alerts, and four HTTP 200 replies that did not mean what I assumed they meant."
+dateString: December 2026
+draft: true
+tags: ["OpenObserve", "Kubernetes", "Logging", "Observability", "OpenTelemetry", "DevOps", "SRE"]
+weight: 2
+cover:
+    image: "/blog/openobserve/openobserve.png"
+---
