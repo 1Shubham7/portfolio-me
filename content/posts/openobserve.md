@@ -320,3 +320,5 @@ A function does nothing until a pipeline uses it. Pipelines are built on a canva
 That second node is what keeps the raw copy. [The real-time pipeline docs](https://openobserve.ai/docs/user-guide/data-processing/pipelines/create-and-use-real-time-pipeline/) say it is added automatically and that it is the reason ingested events keep landing in the source stream.
 
 I did not know any of that when I built mine. The screenshot above is from a re-test I did afterwards, on a clean canvas, with the org dropdown on `fraud_team` and `payments` as the source. The first time, I wired everything by hand: source stream `payments_raw`, then `parse_payment`, then a second function `drop_card_number` (which is `del(.card_number)` followed by `.`), then destination stream `payments_clean`.
+
+![The pipeline canvas: payments_raw into parse_payment, then drop_card_number, then payments_clean](/blog/openobserve/step8-pipeline-canvas.jpg)
