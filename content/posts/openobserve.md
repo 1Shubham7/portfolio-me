@@ -211,3 +211,5 @@ A WAL is only worth something if it replays. At 00:18:12 UTC I sent five logs wi
 kubectl -n openobserve delete pod o2-openobserve-ingester-0 o2-openobserve-ingester-1 \
   --grace-period=0 --force
 ```
+
+Then I ran the same query repeatedly: `SELECT order_id, message FROM "payments" WHERE service = 'crashtest' ORDER BY order_id`.
