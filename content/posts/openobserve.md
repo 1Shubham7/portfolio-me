@@ -116,3 +116,5 @@ This part is good. The stream list was empty:
 ```json
 {"list":[],"total":0}
 ```
+
+I posted a JSON array of three records to a stream that did not exist. This is the call, with one of the three shown:
