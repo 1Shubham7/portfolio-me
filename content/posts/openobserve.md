@@ -494,3 +494,5 @@ At 08:19:02 I sent four error logs. At 08:20:40 the receiver printed:
 The keys are mine, from the template. `count` is what I called `{alert_count}`, and `rows` is `{rows}`. `{alert_count}` is the number of rows the query returned, and the `HAVING` query returns one row, so `count` came through as 1, not 4. The number I cared about is in `rows`, by way of the row template. In Prometheus the alert expression's value is the value. Here, put what you need into the row template.
 
 ## Old data gets a 200 and is thrown away
+
+Last experiment: backfill. I sent one event with a `_timestamp` two days in the past.
