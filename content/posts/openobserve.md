@@ -414,3 +414,5 @@ Those two operators are not the whole values file. Helm replaces lists whole, so
 ### A collector restart re-reads every file
 
 The `helm upgrade` that added the recombine restarted the agent pods, and afterwards the counts were off. The `cert-manager` namespace had gone from 126 records to 252, with 126 distinct bodies. Every line, twice.
+
+The rendered agent config explains it. The `filelog` receiver has `start_at: beginning`, and there is no `file_storage` extension anywhere in the config. [The receiver's README](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver) says that without a storage extension it keeps its offsets in memory only. A new agent pod reads every file under `/var/log/pods` from the first byte and ships it all again.
