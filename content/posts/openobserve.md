@@ -90,3 +90,5 @@ The O2 pods were dying of something else, and that one was my own doing. I had s
 ```
 
 There was nothing to gain from 1Gi anyway. kind's local-path provisioner does not reserve space, so a 20Gi claim costs nothing until something is written. I put the default back.
+
+I fixed both before trying again, so I never saw what O2 does with a missing bucket alone. The second install had every pod `Running` in about 72 seconds, with one router and the scheduler each on their first restart. This is what was running:
