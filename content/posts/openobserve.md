@@ -222,3 +222,9 @@ Then I ran the same query repeatedly: `SELECT order_id, message FROM "payments" 
 | 00:18:20 | 5 rows |
 
 The replay, from ingester-0, trimmed to three of its lines:
+
+```
+INFO ingester: Found 4 wal files to replay
+WARN ingester::wal: replay wal file: "./data/wal/logs/1/default/logs/1798503492969297.wal" done, json_size: 585, arrow_size: 1570, file_num: 1 batch_num: 1, took: 0 ms
+INFO ingester: Replay wal files done
+```
