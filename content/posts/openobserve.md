@@ -129,3 +129,5 @@ And the reply to all three:
 ```json
 {"code":200,"status":[{"name":"payments","successful":3,"failed":0}]}
 ```
+
+The stream now existed. Its name came from the URL, `/api/{org}/{stream}/_json`, and nothing else declared it. No index template, no mapping, no label design. O2 added a `_timestamp` in microseconds because I had not sent one.
