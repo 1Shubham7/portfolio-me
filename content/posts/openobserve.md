@@ -157,3 +157,14 @@ Old rows read as null in the new columns. Elasticsearch people will call this dy
 ### Search is SQL
 
 Search goes through `POST /api/default/_search?type=logs` or the Logs page with SQL Mode on. Four queries, all of which worked:
+
+```sql
+SELECT * FROM "payments" WHERE level = 'error';
+
+SELECT level, count(*) AS total FROM "payments" GROUP BY level ORDER BY total DESC;
+
+SELECT * FROM "payments" WHERE match_all('declined');
+
+SELECT histogram(_timestamp, '1 minute') AS ts, count(*) AS total
+FROM "payments" GROUP BY ts ORDER BY ts;
+```
