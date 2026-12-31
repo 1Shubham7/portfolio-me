@@ -238,3 +238,5 @@ The other limit is in the replay log itself. Of the four WAL files ingester-0 re
 Then there is the row at 00:18:16. For a few seconds the query path answered with an empty result and a success status. A dashboard would have drawn a zero. Loki people know this shape of failure: a plausible answer with a hole in it.
 
 I have a guess about the cause and it is a weak one. The pods were `1/1` two seconds before the replay ran, and the HA chart's values have `probes.ingester.enabled: false`. But the chart's own comment on that value says to turn it on "when clients write to the ingester Service directly and not through the router", and describes the readiness probe as deciding whether the Service hands an ingester new connections. My search went through the router and a querier. So the probe may well have nothing to do with it, and I did not rerun the test with it enabled to find out.
+
+## Organizations, and the org I did not mean to create
