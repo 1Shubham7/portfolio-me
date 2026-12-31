@@ -278,3 +278,5 @@ This is documented, and it is narrower than it looks. [The organizations page](h
 Loki also creates a tenant the first time you write to it. The difference is that Loki has no "create tenant" call to give you the idea that tenants are things you create. O2 has one, it hands back an identifier, and root writing to an identifier O2 has never seen makes another org anyway.
 
 The isolation is real. The same stream name, `payments`, in two orgs stayed separate: `default` had checkout 8 and crashtest 5, and the org I created on purpose had fraud-scoring 2.
+
+The accidental org bit me once more. Later I saved a function in the UI while the org dropdown was still on it, and from `default` the function did not exist. Functions, pipelines and streams all belong to an org. When something you just saved is missing, look at the dropdown in the top right before anything else.
