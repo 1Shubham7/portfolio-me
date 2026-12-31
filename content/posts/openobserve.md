@@ -151,3 +151,5 @@ service      Utf8
 ![The payments stream detail panel listing nine fields with their types, and message marked as a full text search field](/blog/openobserve/step2-schema.jpg)
 
 The same schema in the UI, under Data, Streams, then the stream's detail icon. The UI says String, Int and Float where the API says Utf8, Int64 and Float64.
+
+Old rows read as null in the new columns. Elasticsearch people will call this dynamic mapping. Coming from Loki it is the opposite of what you are used to: the fields are typed columns, and a number is a number. What I did not test is the unfriendly case, where a field that is already `Int64` arrives as a string. Do that before you trust it with real applications.
