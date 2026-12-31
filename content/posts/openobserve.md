@@ -467,3 +467,18 @@ config:
 Applying it was a `helm upgrade`, which rolled the O2 pods. After that the destination saved.
 
 The alert is a scheduled SQL query, created with `POST /api/v2/default/alerts`. I got the request shapes from O2's own OpenAPI document, which it serves at `/api-doc/openapi.json`. The parts of the body that matter:
+
+```json
+{
+  "name": "payments_error_count",
+  "stream_name": "payments",
+  "is_real_time": false,
+  "query_condition": {
+    "type": "sql",
+    "sql": "SELECT count(*) AS error_count FROM \"payments\" WHERE level = 'error' HAVING count(*) >= 3"
+  },
+  "trigger_condition": {"period": 5, "operator": ">=", "threshold": 1, "frequency": 1, "frequency_type": "minutes"},
+  "destinations": ["lab_webhook"],
+  "row_template": "errors={error_count}"
+}
+```
