@@ -502,3 +502,5 @@ Last experiment: backfill. I sent one event with a `_timestamp` two days in the 
 ```
 
 HTTP 200, `"code":200`, and `successful: 0`. The message is excellent. It says what happened, that the data is gone, and which variable to change. It is just in a place that a shipper checking the status code will never read.
+
+A mixed batch of three events, two days old, 20 hours old and now, also got a 200, with `successful: 2, failed: 1` and the same text. A seven-day search afterwards showed the 20-hour-old event and the current one.
