@@ -402,3 +402,5 @@ The fix lives in the collector, as it does with any backend. In the agent's `fil
   combine_with: "\n"
   output: move-body
 ```
+
+`move-body` is not an ID the chart defines. The next operator in the chart's list is an unnamed `move` from `attributes.log` to `body`, and I added `id: move-body` to it so the router and the recombine had something to point at.
