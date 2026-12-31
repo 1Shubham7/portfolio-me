@@ -420,3 +420,5 @@ The rendered agent config explains it. The `filelog` receiver has `start_at: beg
 It compounds. One of the demo app's INFO lines, for `ORD-7002`, existed twice after this restart and three times after the next restart that was able to deliver anything.
 
 On a three-node lab that is a curiosity. On a real cluster it means a collector rollout re-sends whatever is still on each node's disk, and O2 stored the copies as new records. Before running this chart for real I would give the receiver checkpoint storage, which the default install does not.
+
+### A wrong password, and everything stays green
