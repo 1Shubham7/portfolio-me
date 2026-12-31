@@ -314,3 +314,5 @@ The lone `.` on the last line returns the event. There is a test endpoint, `POST
 ## The pipeline that emptied its source
 
 A function does nothing until a pipeline uses it. Pipelines are built on a canvas in the UI, under Pipelines, New pipeline. Pick a source stream and the canvas gives you two nodes, already connected: the source, and a destination that points back at the same stream.
+
+![A fresh pipeline canvas: the source stream and a default destination pointing back at it](/blog/openobserve/step8-default-destination.jpg)
