@@ -42,3 +42,5 @@ Most of O2's nouns have a Loki or Elasticsearch counterpart. One of them has a c
 | Function and pipeline | Elasticsearch ingest pipeline | Written in VRL, built on a canvas |
 
 The stream row is the one to slow down on. In Loki a stream is one combination of label values, and you spend real effort keeping the number of them small. In O2 a stream is a table you name in the ingest URL. `payments` is a stream. Every pod log in my cluster ended up in one stream called `default`, with the pod name as an ordinary column.
+
+## One pod first, then the HA chart
