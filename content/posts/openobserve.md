@@ -424,3 +424,5 @@ On a three-node lab that is a curiosity. On a real cluster it means a collector 
 ### A wrong password, and everything stays green
 
 I wanted to see what a broken credential looks like from the outside. Baseline lag between the app's newest line and O2 was 10 seconds. At 08:11:32 UTC I upgraded the collector with a wrong password in the Authorization header.
+
+The newest demo log in O2 stayed at 08:11:22 while the lag went 73, 103, 133, 163 seconds. Every collector pod was `Running 1/1` with zero restarts. The app kept logging. Nothing in `kubectl get pods` would send you looking.
