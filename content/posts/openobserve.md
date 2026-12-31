@@ -213,3 +213,10 @@ kubectl -n openobserve delete pod o2-openobserve-ingester-0 o2-openobserve-inges
 ```
 
 Then I ran the same query repeatedly: `SELECT order_id, message FROM "payments" WHERE service = 'crashtest' ORDER BY order_id`.
+
+| Time (UTC) | What happened |
+| :-- | :-- |
+| 00:18:13 | 5 rows. The old containers were still dying |
+| 00:18:16 | Rollout complete, both pods `Running 1/1`, age 3s. Query returned 0 rows, HTTP 200, no error |
+| 00:18:18 | ingester-0 logs `Found 4 wal files to replay` |
+| 00:18:20 | 5 rows |
