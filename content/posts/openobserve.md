@@ -272,3 +272,5 @@ fraud_team | fraud_team | custom
 Two organizations with the same name, one of them made by a wrong path segment in a URL.
 
 ![The organization dropdown listing _meta, default and two entries named fraud_team, one with a long generated identifier beside it](/blog/openobserve/step6-org-dropdown.jpg)
+
+This is documented, and it is narrower than it looks. [The organizations page](https://openobserve.ai/docs/user-guide/identity-and-access-management/organizations/) names the switch, `ZO_CREATE_ORG_THROUGH_INGESTION`, which is on by default, and says only the root user can create an org this way. A non-root user is supposed to get a 401. Every request in this lab was made as root, so the root case is the only one I can vouch for. If your shippers have their own accounts, test it with one of them.
