@@ -188,3 +188,9 @@ exec: "ls": executable file not found in $PATH
 Good for the attack surface, awkward for curiosity. I listed the ingester's PVC from outside, with `docker exec` into the kind node and `find` under `/var/local-path-provisioner/`, and I listed the bucket with `mc ls -r`.
 
 I sent three logs at 23:52:40 UTC and watched.
+
+| Time (UTC) | What existed |
+| :-- | :-- |
+| 23:52:48 | `wal/logs/3/default/logs/1798501960120519.wal` on ingester-0's PVC |
+| 23:54:28 | A 2474-byte Parquet file on the same PVC, under `wal/files/default/logs/payments/3/2026/12/28/23/`, written at 23:54:18. Nothing new in MinIO |
+| 23:55:21 | `files/default/logs/payments/2026/12/28/23/754346462950302924828e8.parquet` in MinIO, uploaded at 23:55:18. The local Parquet file was gone |
