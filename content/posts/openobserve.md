@@ -527,3 +527,5 @@ The full list, for anyone about to do the same install:
 Against that: I went from an empty stream list to searchable logs with one `curl` and no schema. New fields became typed columns without my help. Two ingesters killed at once lost nothing. SQL over log fields needed no parser stage, and one collector chart gave me logs, metrics and Kubernetes events with the metadata already attached.
 
 If you try this yourself, do the crash test and the wrong-password test early.
+
+Thanks for your time :)
