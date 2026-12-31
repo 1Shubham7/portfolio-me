@@ -330,3 +330,5 @@ The function nodes are labelled `[RAF]`, run after flattening. The node dialog a
 ![The pipelines list showing one active real-time pipeline on payments_raw](/blog/openobserve/step8-pipeline-saved.jpg)
 
 Then the test from the top of this post. Two lines to `payments_raw`, each carrying `card_number: "4111-1111-1111-1111"`, and the reply naming `payments_raw` with `successful: 2`.
+
+`payments_clean` had two rows with `level` and `order_id` and no `card_number`. The field is in neither stream's schema. That is what I built the pipeline for, and it worked.
