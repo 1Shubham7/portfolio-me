@@ -362,3 +362,5 @@ exporters:
 The org is in the endpoint path. The stream is a header, and with no header the pod logs landed in a stream called `default`.
 
 The agent's logs pipeline is a `filelog` receiver, then `memory_limiter`, `resourcedetection`, `attributes` and `k8sattributes`, then the `otlphttp` exporter. Its metrics pipeline reads `kubeletstats` and `hostmetrics`. The gateway does the cluster-wide work: Kubernetes events and objects into `k8s_events`, `k8s_cluster` metrics, Prometheus scrapes, and OTLP in.
+
+Within minutes there were 289 metrics streams, and a logs stream with 73,423 records from the `openobserve` namespace, 38,234 from `kube-system` and 126 from `cert-manager`. A record from a Deployment's pod carries `k8s_namespace_name`, `k8s_pod_name`, `k8s_deployment_name`, `k8s_container_name`, `k8s_node_name`, `k8s_cluster`, `log_file_path` and `log_iostream`, with the line itself in `body`. None of it is new if you have read [how collectors build those fields](/log-collection-and-labels/): the log line does not carry them, the collector attaches them.
