@@ -450,3 +450,7 @@ It was there by accident. The collector had dropped it. It came back only becaus
 ## An alert, after an argument with the SSRF guard
 
 For the alert I wanted a webhook I could read, so I ran a small Python `http.server` pod in a `demo` namespace that prints whatever is POSTed to it. An alert in O2 has three parts: a template (the body), a destination (the URL), and the alert itself. The template saved. The destination did not:
+
+```json
+{"code":400,"message":"Destination URL blocked by SSRF guard: Access to internal domain webhook-receiver.demo.svc.cluster.local is not allowed for security reasons"}
+```
