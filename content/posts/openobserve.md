@@ -290,3 +290,10 @@ Not everything arrives as JSON. I sent plain text lines as a single field, `log`
 ```
 
 O2 functions are written in VRL, the language from Vector. My first version did not compile. The error, trimmed:
+
+```
+error[E103]: unhandled fallible assignment
+3 │   .level = downcase(parsed.level)
+  │   this expression is fallible because at least one argument's type cannot be verified to be valid
+  │   update the expression to be infallible by adding a `!`: `downcase!(parsed.level)`
+```
