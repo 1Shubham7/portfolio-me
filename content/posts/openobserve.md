@@ -284,3 +284,7 @@ The accidental org bit me once more. Later I saved a function in the UI while th
 ## Parsing with VRL
 
 Not everything arrives as JSON. I sent plain text lines as a single field, `log`, to a new stream, `payments_raw`:
+
+```
+2026-12-29T00:40:02Z ERROR payment declined order_id=ORD-4002 reason=insufficient_funds
+```
