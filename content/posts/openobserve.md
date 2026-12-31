@@ -172,3 +172,5 @@ FROM "payments" GROUP BY ts ORDER BY ts;
 The second returned info 3, error 1, warn 1. `match_all` is the full-text search, the nearest thing to a Loki line filter, and it looks in the stream's full-text fields. `message` is one of them by default. `histogram` is what you would reach for where LogQL has `count_over_time`, and its buckets come back in UTC.
 
 That second query is a real `GROUP BY` on a log field, with no parser stage in front of it.
+
+![The Logs page in SQL mode running the level = 'error' query on the payments stream, with a histogram above six result rows](/blog/openobserve/step3-sql-search.jpg)
