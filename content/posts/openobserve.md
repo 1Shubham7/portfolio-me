@@ -123,3 +123,5 @@ I posted a JSON array of three records to a stream that did not exist. This is t
 curl -u "$O2_USER:$O2_PASSWORD" http://localhost:5080/api/default/payments/_json \
   -d '[{"level":"error","service":"checkout","order_id":"ORD-1003","amount":15.5,"currency":"EUR","message":"payment declined: insufficient funds"}]'
 ```
+
+And the reply to all three:
