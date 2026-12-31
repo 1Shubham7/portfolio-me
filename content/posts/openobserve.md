@@ -110,3 +110,5 @@ That is fourteen pods and the CloudNativePG operator before the object storage, 
 I also lowered `ZO_MAX_FILE_RETENTION_TIME` from 600 to 60, so I would not have to wait ten minutes to watch a file move. That setting comes back later.
 
 ## The first log needs no setup at all
+
+This part is good. The stream list was empty:
