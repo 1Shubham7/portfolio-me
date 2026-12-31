@@ -382,3 +382,5 @@ I deployed a busybox pod that prints, every 20 seconds, an INFO line and then an
 ```
 Caused by: java.net.SocketTimeoutException: Read timed out
 ```
+
+No order ID, no ERROR, nothing to tie it to the failure it belongs to. `match_all('ERROR')` found three records and none of them contained a trace.
