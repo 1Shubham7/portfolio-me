@@ -246,3 +246,5 @@ Organizations are O2's tenants, and the open source image let me create a second
 ```json
 {"code":400,"message":"Only alphanumeric characters (A-Z, a-z, 0-9), spaces, and underscores are allowed"}
 ```
+
+`fraud-team` is out, `fraud_team` is fine:
