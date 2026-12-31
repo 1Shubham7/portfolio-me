@@ -104,3 +104,5 @@ I fixed both before trying again, so I never saw what O2 does with a missing buc
 | nats-box | 1 | Deployment | none |
 | Postgres | 2 | CloudNativePG cluster | 1Gi each |
 | MinIO (mine) | 1 | Deployment | 5Gi |
+
+That is fourteen pods and the CloudNativePG operator before the object storage, and before a single log line.
