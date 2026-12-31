@@ -434,3 +434,9 @@ error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{... "error":
 ```
 
 "Dropping data" is meant literally. The exporter treats the 401 as not retryable, so nothing waits in the queue. The collector's own metrics on port 8888 say the same in numbers:
+
+```
+otelcol_exporter_send_failed_log_records{exporter="otlphttp/openobserve",...} 82762
+otelcol_exporter_sent_log_records{exporter="otlphttp/openobserve",...} 0
+otelcol_exporter_queue_size{data_type="logs",exporter="otlphttp/openobserve"} 0
+```
