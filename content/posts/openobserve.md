@@ -360,3 +360,5 @@ exporters:
 ```
 
 The org is in the endpoint path. The stream is a header, and with no header the pod logs landed in a stream called `default`.
+
+The agent's logs pipeline is a `filelog` receiver, then `memory_limiter`, `resourcedetection`, `attributes` and `k8sattributes`, then the `otlphttp` exporter. Its metrics pipeline reads `kubeletstats` and `hostmetrics`. The gateway does the cluster-wide work: Kubernetes events and objects into `k8s_events`, `k8s_cluster` metrics, Prometheus scrapes, and OTLP in.
