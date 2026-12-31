@@ -68,3 +68,5 @@ unexpected status from HEAD request to https://quay.io/v2/minio/minio/manifests/
 ```
 
 That is not a credentials problem on my side. `docker manifest inspect` said "no such manifest" for that tag, for `quay.io/minio/minio:latest`, and for the `quay.io/minio/mc` tag the chart uses. The chart offers a switch for a component whose image cannot be pulled.
+
+The workaround is to bring your own. I left `minio.enabled: false`, ran a single-pod MinIO Deployment from `docker.io/bitnamilegacy/minio`, and pointed O2 at it:
