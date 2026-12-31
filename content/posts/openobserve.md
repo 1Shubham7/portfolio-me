@@ -454,3 +454,5 @@ For the alert I wanted a webhook I could read, so I ran a small Python `http.ser
 ```json
 {"code":400,"message":"Destination URL blocked by SSRF guard: Access to internal domain webhook-receiver.demo.svc.cluster.local is not allowed for security reasons"}
 ```
+
+I understand why it exists. An alert destination is a URL that a user types and the server then calls. But on Kubernetes, a Service in the same cluster is an obvious first place to send an alert, and out of the box that is refused.
