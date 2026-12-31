@@ -252,3 +252,5 @@ Organizations are O2's tenants, and the open source image let me create a second
 ```json
 {"identifier":"3O7nfqg7DG1JxI9fK5QbHSFLWOq","name":"fraud_team","org_type":"custom","service_account":null}
 ```
+
+There are two things in that reply, a name and an identifier, and they are not the same string. The ingest URL wants the identifier. I used the name:
