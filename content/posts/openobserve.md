@@ -230,3 +230,5 @@ INFO ingester: Replay wal files done
 ```
 
 Nothing was lost. Five acknowledged records, both ingesters killed with no grace period in the same second, and all five back eight seconds later.
+
+Two limits on what that proves. A forced pod delete kills the process and nothing else. The node stayed up and the PVC was never at risk, so this is replay after a process crash, not after losing a node or a disk.
