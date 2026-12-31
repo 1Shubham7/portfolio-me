@@ -432,3 +432,5 @@ The agent's log had it, over and over:
 ```
 error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{... "error": "not retryable error: Permanent error: rpc error: code = Unauthenticated desc = error exporting items, request to http://o2-openobserve-router.openobserve.svc.cluster.local:5080/api/default/v1/logs responded with HTTP Status Code 401", "dropped_items": 1555}
 ```
+
+"Dropping data" is meant literally. The exporter treats the 401 as not retryable, so nothing waits in the queue. The collector's own metrics on port 8888 say the same in numbers:
