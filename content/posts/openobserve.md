@@ -508,3 +508,5 @@ A mixed batch of three events, two days old, 20 hours old and now, also got a 20
 The 24 hours comes from the chart, which sets `ZO_INGEST_ALLOWED_UPTO: "24"`. The environment variable docs give the default outside the chart as 5 hours, so check which one you are running with.
 
 Elasticsearch users will recognise this from the bulk API, which also answers 200 and puts per-item failures in the body. It still means that replaying old logs after an outage loses them with a success code, unless you raised `ZO_INGEST_ALLOWED_UPTO` beforehand or your client reads `failed`. I tested this on the `_json` endpoint only, so I cannot say what the OTLP path does with an old line.
+
+## Ending notes
