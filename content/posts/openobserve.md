@@ -288,3 +288,5 @@ Not everything arrives as JSON. I sent plain text lines as a single field, `log`
 ```
 2026-12-29T00:40:02Z ERROR payment declined order_id=ORD-4002 reason=insufficient_funds
 ```
+
+O2 functions are written in VRL, the language from Vector. My first version did not compile. The error, trimmed:
