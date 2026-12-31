@@ -428,3 +428,7 @@ I wanted to see what a broken credential looks like from the outside. Baseline l
 The newest demo log in O2 stayed at 08:11:22 while the lag went 73, 103, 133, 163 seconds. Every collector pod was `Running 1/1` with zero restarts. The app kept logging. Nothing in `kubectl get pods` would send you looking.
 
 The agent's log had it, over and over:
+
+```
+error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{... "error": "not retryable error: Permanent error: rpc error: code = Unauthenticated desc = error exporting items, request to http://o2-openobserve-router.openobserve.svc.cluster.local:5080/api/default/v1/logs responded with HTTP Status Code 401", "dropped_items": 1555}
+```
