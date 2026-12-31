@@ -270,3 +270,5 @@ fraud_team | fraud_team | custom
 ```
 
 Two organizations with the same name, one of them made by a wrong path segment in a URL.
+
+![The organization dropdown listing _meta, default and two entries named fraud_team, one with a long generated identifier beside it](/blog/openobserve/step6-org-dropdown.jpg)
