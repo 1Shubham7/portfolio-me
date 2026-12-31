@@ -440,3 +440,5 @@ otelcol_exporter_send_failed_log_records{exporter="otlphttp/openobserve",...} 82
 otelcol_exporter_sent_log_records{exporter="otlphttp/openobserve",...} 0
 otelcol_exporter_queue_size{data_type="logs",exporter="otlphttp/openobserve"} 0
 ```
+
+A queue size of zero looks healthy on a dashboard. `send_failed` climbing while `sent` stays flat is the signal, and it is the alert I would write first. The O2 side agrees, in the router's access log: `"POST /api/default/v1/logs HTTP/1.1" 401` from `OpenTelemetry Collector Contrib/0.166.0`.
