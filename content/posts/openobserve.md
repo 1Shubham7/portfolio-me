@@ -176,3 +176,5 @@ That second query is a real `GROUP BY` on a log field, with no parser stage in f
 ![The Logs page in SQL mode running the level = 'error' query on the payments stream, with a histogram above six result rows](/blog/openobserve/step3-sql-search.jpg)
 
 The first query on the Logs page. I took this screenshot at the end of the lab, so it also shows the four errors I sent for the alert test further down, and the UI shows my local time, not UTC.
+
+## Where the bytes go
