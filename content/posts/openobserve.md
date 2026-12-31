@@ -448,3 +448,5 @@ I fixed the password at 08:14:16 and by 08:15:40 the lag was 17 seconds. Then I 
 It was there by accident. The collector had dropped it. It came back only because the fix was a `helm upgrade`, the upgrade restarted the agents, and the restarted agents re-read every file from the beginning. The duplicate problem from the previous section is what rescued the outage data, and it duplicated the older lines again while doing it: `ORD-7002` was now at three copies.
 
 ## An alert, after an argument with the SSRF guard
+
+For the alert I wanted a webhook I could read, so I ran a small Python `http.server` pod in a `demo` namespace that prints whatever is POSTed to it. An alert in O2 has three parts: a template (the body), a destination (the URL), and the alert itself. The template saved. The destination did not:
