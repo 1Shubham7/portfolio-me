@@ -22,3 +22,5 @@ Here is one of the surprises. I sent two log lines to a stream called `payments_
 Then I queried `payments_raw` and it had no new rows. The two lines were fine. They were sitting in a different stream, because seconds earlier I had saved a pipeline on `payments_raw`, and while wiring it by hand I had lost the one node that keeps a copy in the source stream. The ingest API reply is the same either way.
 
 That was one of eight things that surprised me. I wanted real output behind everything in this post, so I installed O2 v1.3.0 in HA mode on a fresh kind cluster and ran thirteen small experiments against it over about sixteen hours, with my Loki and Prometheus habits intact.
+
+The lab: a laptop with 12 cores and 31 GB of RAM, Docker 29.10.2, kind v0.29.0 with node image `kindest/node:v1.33.1`, one control plane and two workers, Helm v3.20.1. All the data is fake, including the bank.
