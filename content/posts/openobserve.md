@@ -386,3 +386,19 @@ Caused by: java.net.SocketTimeoutException: Read timed out
 No order ID, no ERROR, nothing to tie it to the failure it belongs to. `match_all('ERROR')` found three records and none of them contained a trace.
 
 The fix lives in the collector, as it does with any backend. In the agent's `filelog` operators, after the chart's `extract_metadata_from_filepath` operator, I added a router that sends only the demo app's files to a `recombine` operator and lets everything else straight through:
+
+```yaml
+- type: router
+  id: multiline-router
+  default: move-body
+  routes:
+  - output: java-recombine
+    expr: attributes["log.file.path"] matches "^/var/log/pods/demo_stacktrace-app"
+- type: recombine
+  id: java-recombine
+  combine_field: attributes.log
+  is_first_entry: attributes.log matches "^\\d{4}-\\d{2}-\\d{2}T"
+  source_identifier: attributes["log.file.path"]
+  combine_with: "\n"
+  output: move-body
+```
