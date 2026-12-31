@@ -484,3 +484,5 @@ The alert is a scheduled SQL query, created with `POST /api/v2/default/alerts`. 
 ```
 
 Every minute, look at the last five. The threshold of 1 next to the `>= 3` is deliberate. The `HAVING` clause does the comparison, so the query returns a row only when there are three or more errors, and the trigger is on that row.
+
+At 08:19:02 I sent four error logs. At 08:20:40 the receiver printed:
