@@ -458,3 +458,8 @@ For the alert I wanted a webhook I could read, so I ran a small Python `http.ser
 I understand why it exists. An alert destination is a URL that a user types and the server then calls. But on Kubernetes, a Service in the same cluster is an obvious first place to send an alert, and out of the box that is refused.
 
 The HA chart's values list four settings for it: `ZO_SSRF_ALLOW_LOOPBACK`, `ZO_SKIP_SSRF_CHECKS`, `ZO_SSRF_ALLOWED_CIDRS` and `ZO_SSRF_ALLOWED_HOSTS`. I used the narrowest one that fit:
+
+```yaml
+config:
+  ZO_SSRF_ALLOWED_HOSTS: "webhook-receiver.demo.svc.cluster.local"
+```
