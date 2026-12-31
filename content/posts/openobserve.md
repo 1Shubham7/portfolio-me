@@ -234,3 +234,5 @@ Nothing was lost. Five acknowledged records, both ingesters killed with no grace
 Two limits on what that proves. A forced pod delete kills the process and nothing else. The node stayed up and the PVC was never at risk, so this is replay after a process crash, not after losing a node or a disk.
 
 The other limit is in the replay log itself. Of the four WAL files ingester-0 replayed, one had data in it, the `json_size: 585` above, and the other three were empty. ingester-1 found one WAL file and it was empty too. The five acknowledged records were on one ingester's PVC and, as far as this log shows, nowhere else. A Loki reader's next question is the replication factor. I did not look for a setting, so all I can report is what the replay log shows.
+
+Then there is the row at 00:18:16. For a few seconds the query path answered with an empty result and a success status. A dashboard would have drawn a zero. Loki people know this shape of failure: a plausible answer with a hole in it.
