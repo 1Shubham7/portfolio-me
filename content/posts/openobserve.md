@@ -14,3 +14,7 @@ I have run Loki for central logging across multiple clusters. The last time the 
 Since then I have started using OpenObserve (O2 from here on) for central logging. I am writing this post to share what I loved about it coming from Loki, and what surprised me.
 
 Here is one of the surprises. I sent two log lines to a stream called `payments_raw`. The reply was this:
+
+```json
+{"code":200,"status":[{"name":"payments_raw","successful":2,"failed":0}]}
+```
