@@ -366,3 +366,5 @@ The agent's logs pipeline is a `filelog` receiver, then `memory_limiter`, `resou
 Within minutes there were 289 metrics streams, and a logs stream with 73,423 records from the `openobserve` namespace, 38,234 from `kube-system` and 126 from `cert-manager`. A record from a Deployment's pod carries `k8s_namespace_name`, `k8s_pod_name`, `k8s_deployment_name`, `k8s_container_name`, `k8s_node_name`, `k8s_cluster`, `log_file_path` and `log_iostream`, with the line itself in `body`. None of it is new if you have read [how collectors build those fields](/log-collection-and-labels/): the log line does not carry them, the collector attaches them.
 
 Not every record got them. 406 records in that same count had no `k8s_namespace_name` at all. I looked at their `log_file_path` and they were all from the control plane's static pods: etcd, kube-apiserver and kube-controller-manager. Their lines shipped anyway, without the fields you would search by.
+
+![The Streams page: 304 streams, with default, k8s_events and the three payments streams in the logs tab](/blog/openobserve/step9-streams-list.jpg)
