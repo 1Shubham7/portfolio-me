@@ -248,3 +248,7 @@ Organizations are O2's tenants, and the open source image let me create a second
 ```
 
 `fraud-team` is out, `fraud_team` is fine:
+
+```json
+{"identifier":"3O7nfqg7DG1JxI9fK5QbHSFLWOq","name":"fraud_team","org_type":"custom","service_account":null}
+```
