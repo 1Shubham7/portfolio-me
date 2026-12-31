@@ -268,3 +268,5 @@ default | default | default
 fraud_team | fraud_team | custom
 3O7nfqg7DG1JxI9fK5QbHSFLWOq | fraud_team | custom
 ```
+
+Two organizations with the same name, one of them made by a wrong path segment in a URL.
