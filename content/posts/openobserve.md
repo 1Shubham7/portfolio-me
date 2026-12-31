@@ -500,3 +500,5 @@ Last experiment: backfill. I sent one event with a `_timestamp` two days in the 
 ```json
 {"code":200,"status":[{"name":"payments","successful":0,"failed":1,"error":"Too old data, only last 24 hours data can be ingested. Data discarded. You can adjust ingestion max time by setting the environment variable ZO_INGEST_ALLOWED_UPTO=<max_hours>"}]}
 ```
+
+HTTP 200, `"code":200`, and `successful: 0`. The message is excellent. It says what happened, that the data is gone, and which variable to change. It is just in a place that a shipper checking the status code will never read.
