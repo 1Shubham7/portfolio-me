@@ -376,3 +376,5 @@ A detail I liked: the `filelog` receiver excludes `/var/log/pods/*/openobserve-i
 One chart, and logs, metrics and events are all there with Kubernetes metadata attached. As a first day, that is very good. The next three sections are the fine print.
 
 ### One error, eight records
+
+I deployed a busybox pod that prints, every 20 seconds, an INFO line and then an ERROR line followed by a seven-line Java-style stack trace. In O2 that was one record per line: 27 records for three loops, and eight of every nine belonged to a single error. This, for example, was a complete record:
