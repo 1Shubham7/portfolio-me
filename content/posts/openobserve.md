@@ -344,3 +344,17 @@ What I object to is the reply. `{"name":"payments_raw","successful":2,"failed":0
 So far everything was `curl`. For real pod logs there is `openobserve/openobserve-collector`, chart 0.12.1. It does not deploy collectors directly. It creates `OpenTelemetryCollector` custom resources, and the OpenTelemetry operator turns those into workloads, so the prerequisites are cert-manager and the operator (the README uses v1.13.1 and v0.161.0).
 
 What you get is an agent DaemonSet, 3/3 here because it runs on the control plane node too, and a one-replica gateway StatefulSet, both on `opentelemetry-collector-contrib:0.166.0`. My whole values file was the cluster name and two exporters:
+
+```yaml
+k8sCluster: "o2-lab"
+exporters:
+  otlphttp/openobserve:
+    endpoint: http://o2-openobserve-router.openobserve.svc.cluster.local:5080/api/default/
+    headers:
+      Authorization: "Basic <base64 of user:password>"
+  otlphttp/openobserve_k8s_events:
+    endpoint: http://o2-openobserve-router.openobserve.svc.cluster.local:5080/api/default/
+    headers:
+      Authorization: "Basic <base64 of user:password>"
+      stream-name: k8s_events
+```
