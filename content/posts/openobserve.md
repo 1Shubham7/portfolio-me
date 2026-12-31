@@ -316,3 +316,5 @@ The lone `.` on the last line returns the event. There is a test endpoint, `POST
 A function does nothing until a pipeline uses it. Pipelines are built on a canvas in the UI, under Pipelines, New pipeline. Pick a source stream and the canvas gives you two nodes, already connected: the source, and a destination that points back at the same stream.
 
 ![A fresh pipeline canvas: the source stream and a default destination pointing back at it](/blog/openobserve/step8-default-destination.jpg)
+
+That second node is what keeps the raw copy. [The real-time pipeline docs](https://openobserve.ai/docs/user-guide/data-processing/pipelines/create-and-use-real-time-pipeline/) say it is added automatically and that it is the reason ingested events keep landing in the source stream.
