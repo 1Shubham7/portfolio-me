@@ -496,3 +496,7 @@ The keys are mine, from the template. `count` is what I called `{alert_count}`, 
 ## Old data gets a 200 and is thrown away
 
 Last experiment: backfill. I sent one event with a `_timestamp` two days in the past.
+
+```json
+{"code":200,"status":[{"name":"payments","successful":0,"failed":1,"error":"Too old data, only last 24 hours data can be ingested. Data discarded. You can adjust ingestion max time by setting the environment variable ZO_INGEST_ALLOWED_UPTO=<max_hours>"}]}
+```
