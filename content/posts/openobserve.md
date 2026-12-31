@@ -261,3 +261,10 @@ POST /api/fraud_team/payments/_json
 ```
 
 That did not fail, and it did not go to the org I had created. It created a new organization whose identifier is `fraud_team`. The org list afterwards, as identifier, name, type:
+
+```
+_meta | _meta | custom
+default | default | default
+fraud_team | fraud_team | custom
+3O7nfqg7DG1JxI9fK5QbHSFLWOq | fraud_team | custom
+```
