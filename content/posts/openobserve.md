@@ -384,3 +384,5 @@ Caused by: java.net.SocketTimeoutException: Read timed out
 ```
 
 No order ID, no ERROR, nothing to tie it to the failure it belongs to. `match_all('ERROR')` found three records and none of them contained a trace.
+
+The fix lives in the collector, as it does with any backend. In the agent's `filelog` operators, after the chart's `extract_metadata_from_filepath` operator, I added a router that sends only the demo app's files to a `recombine` operator and lets everything else straight through:
