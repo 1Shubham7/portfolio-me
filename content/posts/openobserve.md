@@ -358,3 +358,5 @@ exporters:
       Authorization: "Basic <base64 of user:password>"
       stream-name: k8s_events
 ```
+
+The org is in the endpoint path. The stream is a header, and with no header the pod logs landed in a stream called `default`.
