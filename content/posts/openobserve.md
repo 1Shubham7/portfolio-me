@@ -184,3 +184,5 @@ The O2 image has no shell:
 ```
 exec: "ls": executable file not found in $PATH
 ```
+
+Good for the attack surface, awkward for curiosity. I listed the ingester's PVC from outside, with `docker exec` into the kind node and `find` under `/var/local-path-provisioner/`, and I listed the bucket with `mc ls -r`.
