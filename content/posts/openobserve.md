@@ -133,3 +133,5 @@ And the reply to all three:
 The stream now existed. Its name came from the URL, `/api/{org}/{stream}/_json`, and nothing else declared it. No index template, no mapping, no label design. O2 added a `_timestamp` in microseconds because I had not sent one.
 
 One small thing to know: the stream's stats said `doc_num: 0` right after that, while the three rows were already searchable. The stats only catch up once Parquet files exist, and there were none yet.
+
+Then I sent a record with a field the stream had never seen, `bank`, and another with `retry_count: 2`. I changed nothing by hand. The schema afterwards:
