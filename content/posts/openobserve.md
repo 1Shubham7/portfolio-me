@@ -112,3 +112,7 @@ I also lowered `ZO_MAX_FILE_RETENTION_TIME` from 600 to 60, so I would not have 
 ## The first log needs no setup at all
 
 This part is good. The stream list was empty:
+
+```json
+{"list":[],"total":0}
+```
