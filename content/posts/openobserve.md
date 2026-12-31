@@ -259,3 +259,5 @@ There are two things in that reply, a name and an identifier, and they are not t
 POST /api/fraud_team/payments/_json
 {"code":200,"status":[{"name":"payments","successful":1,"failed":0}]}
 ```
+
+That did not fail, and it did not go to the org I had created. It created a new organization whose identifier is `fraud_team`. The org list afterwards, as identifier, name, type:
