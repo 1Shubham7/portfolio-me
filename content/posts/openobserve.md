@@ -62,3 +62,7 @@ The first HA install failed, and it failed for two reasons at once. Nine minutes
 ### The bundled MinIO image is gone
 
 The lab had no object storage, so I had turned on `minio.enabled: true`. The pull error:
+
+```
+unexpected status from HEAD request to https://quay.io/v2/minio/minio/manifests/RELEASE.2023-02-10T18-48-39Z: 401 Unauthorized
+```
