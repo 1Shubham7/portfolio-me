@@ -442,3 +442,5 @@ otelcol_exporter_queue_size{data_type="logs",exporter="otlphttp/openobserve"} 0
 ```
 
 A queue size of zero looks healthy on a dashboard. `send_failed` climbing while `sent` stays flat is the signal, and it is the alert I would write first. The O2 side agrees, in the router's access log: `"POST /api/default/v1/logs HTTP/1.1" 401` from `OpenTelemetry Collector Contrib/0.166.0`.
+
+I fixed the password at 08:14:16 and by 08:15:40 the lag was 17 seconds. Then I checked for a line logged during the outage, `ORD-7015` at 08:13:02. It was there, once.
