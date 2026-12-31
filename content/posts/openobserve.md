@@ -510,3 +510,5 @@ The 24 hours comes from the chart, which sets `ZO_INGEST_ALLOWED_UPTO: "24"`. Th
 Elasticsearch users will recognise this from the bulk API, which also answers 200 and puts per-item failures in the body. It still means that replaying old logs after an outage loses them with a success code, unless you raised `ZO_INGEST_ALLOWED_UPTO` beforehand or your client reads `failed`. I tested this on the `_json` endpoint only, so I cannot say what the OTLP path does with an old line.
 
 ## Ending notes
+
+Looking back, four of the surprises are the same surprise. A write to an org that did not exist: 200. A write to a stream whose pipeline had lost its default destination: 200, naming the source. A write of data too old to keep: 200. A search while the ingesters were restarting: 200, zero rows. The first three are O2 doing what it was built to do, and two of them are in the docs. The fourth was a wrong answer for a few seconds. In all four the status code was no help. With this system you read the body.
