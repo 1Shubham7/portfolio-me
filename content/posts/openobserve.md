@@ -312,3 +312,5 @@ if err == null {
 The lone `.` on the last line returns the event. There is a test endpoint, `POST /api/default/functions/test`, and I ran the function through it before saving. The matching line gained `level: "error"` and `order_id: "ORD-4002"`. A line that said `no structure here` passed through untouched, which is what the `if err == null` is for.
 
 ## The pipeline that emptied its source
+
+A function does nothing until a pipeline uses it. Pipelines are built on a canvas in the UI, under Pipelines, New pipeline. Pick a source stream and the canvas gives you two nodes, already connected: the source, and a destination that points back at the same stream.
