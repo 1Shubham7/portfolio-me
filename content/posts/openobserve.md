@@ -254,3 +254,8 @@ Organizations are O2's tenants, and the open source image let me create a second
 ```
 
 There are two things in that reply, a name and an identifier, and they are not the same string. The ingest URL wants the identifier. I used the name:
+
+```
+POST /api/fraud_team/payments/_json
+{"code":200,"status":[{"name":"payments","successful":1,"failed":0}]}
+```
