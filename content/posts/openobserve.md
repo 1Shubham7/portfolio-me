@@ -149,3 +149,5 @@ service      Utf8
 ```
 
 ![The payments stream detail panel listing nine fields with their types, and message marked as a full text search field](/blog/openobserve/step2-schema.jpg)
+
+The same schema in the UI, under Data, Streams, then the stream's detail icon. The UI says String, Int and Float where the API says Utf8, Int64 and Float64.
