@@ -196,3 +196,5 @@ I sent three logs at 23:52:40 UTC and watched.
 | 23:55:21 | `files/default/logs/payments/2026/12/28/23/754346462950302924828e8.parquet` in MinIO, uploaded at 23:55:18. The local Parquet file was gone |
 
 So there are two hops, and I had only expected one. The record sits in the WAL, becomes a Parquet file on the ingester's own disk, and then that file is uploaded and the local copy removed.
+
+Setting `ZO_MAX_FILE_RETENTION_TIME=60` does not mean "in object storage within 60 seconds", and [the environment variable docs](https://openobserve.ai/docs/environment-variables/) never said it did: the setting is the maximum age of a WAL file or memtable, after which the memtable is written to disk. That is the first hop. The upload is a separate step. Even the first hop took about 98 seconds here, not 60, and the object was in the bucket about 2 minutes 38 seconds after ingest. When you size how much data lives only on an ingester PVC at any moment, measure it. Do not read it off the setting.
