@@ -406,3 +406,5 @@ The fix lives in the collector, as it does with any backend. In the agent's `fil
 `move-body` is not an ID the chart defines. The next operator in the chart's list is an unnamed `move` from `attributes.log` to `body`, and I added `id: move-body` to it so the router and the recombine had something to point at.
 
 A line that starts with a timestamp begins a new record, and anything else is glued to the one before it. Afterwards the ERROR record's `body` held the whole trace, and a query for records matching both `SocketTimeoutException` and `ERROR` returned the full event.
+
+![One expanded record on the Logs page whose body holds the ERROR line and the whole stack trace, followed by the k8s fields](/blog/openobserve/step10-recombined-trace.jpg)
