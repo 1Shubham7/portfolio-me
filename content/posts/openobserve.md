@@ -338,3 +338,5 @@ Then the test from the top of this post. Two lines to `payments_raw`, each carry
 With a real-time pipeline on a stream, a record goes where the destination nodes say and nowhere else. Mine had one destination, so the record went to one place. For card numbers that is the right outcome, because a raw copy would still have them in it. But I got there by losing a node I did not know mattered.
 
 What I object to is the reply. `{"name":"payments_raw","successful":2,"failed":0}` reads as "two records stored in payments_raw", and anything checking only that will believe the raw stream is being fed.
+
+## The collector chart
