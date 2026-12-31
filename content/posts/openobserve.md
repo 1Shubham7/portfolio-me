@@ -155,3 +155,5 @@ The same schema in the UI, under Data, Streams, then the stream's detail icon. T
 Old rows read as null in the new columns. Elasticsearch people will call this dynamic mapping. Coming from Loki it is the opposite of what you are used to: the fields are typed columns, and a number is a number. What I did not test is the unfriendly case, where a field that is already `Int64` arrives as a string. Do that before you trust it with real applications.
 
 ### Search is SQL
+
+Search goes through `POST /api/default/_search?type=logs` or the Logs page with SQL Mode on. Four queries, all of which worked:
