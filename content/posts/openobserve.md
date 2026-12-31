@@ -206,3 +206,8 @@ The WAL files look alarming at first. `ls` shows each one as 536870912 bytes, an
 ## Killing both ingesters
 
 A WAL is only worth something if it replays. At 00:18:12 UTC I sent five logs with `service=crashtest`, got the 200, and in the same second did this:
+
+```bash
+kubectl -n openobserve delete pod o2-openobserve-ingester-0 o2-openobserve-ingester-1 \
+  --grace-period=0 --force
+```
