@@ -368,3 +368,5 @@ Within minutes there were 289 metrics streams, and a logs stream with 73,423 rec
 Not every record got them. 406 records in that same count had no `k8s_namespace_name` at all. I looked at their `log_file_path` and they were all from the control plane's static pods: etcd, kube-apiserver and kube-controller-manager. Their lines shipped anyway, without the fields you would search by.
 
 ![The Streams page: 304 streams, with default, k8s_events and the three payments streams in the logs tab](/blog/openobserve/step9-streams-list.jpg)
+
+The Streams page at the end of the lab, about nine hours after the collector went in. By then the `default` stream had 944,130 records.
