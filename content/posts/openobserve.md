@@ -28,3 +28,15 @@ The lab: a laptop with 12 cores and 31 GB of RAM, Docker 29.10.2, kind v0.29.0 w
 ## The vocabulary, translated
 
 Most of O2's nouns have a Loki or Elasticsearch counterpart. One of them has a counterpart with the same name that means something else.
+
+| OpenObserve | Nearest thing you know | Where it differs |
+| :-- | :-- | :-- |
+| Organization | Loki tenant | It is in the URL path, not a header |
+| Stream | Elasticsearch index | Not a Loki stream. It is a named table with a schema |
+| Ingester, with a WAL on a PVC | Loki ingester | Same job. In my crash test the write was in one ingester's WAL, not both |
+| Parquet files in object storage | Loki chunks | Columnar, one column per field |
+| Querier, compactor | Loki querier, compactor | Same names |
+| Router | Loki gateway | Also serves the UI |
+| Postgres | Nothing in Loki | O2 keeps metadata in a database |
+| NATS | Roughly the ring | Cluster coordination, and a queue |
+| Function and pipeline | Elasticsearch ingest pipeline | Written in VRL, built on a canvas |
