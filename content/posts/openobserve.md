@@ -514,3 +514,12 @@ Elasticsearch users will recognise this from the bulk API, which also answers 20
 Looking back, four of the surprises are the same surprise. A write to an org that did not exist: 200. A write to a stream whose pipeline had lost its default destination: 200, naming the source. A write of data too old to keep: 200. A search while the ingesters were restarting: 200, zero rows. The first three are O2 doing what it was built to do, and two of them are in the docs. The fourth was a wrong answer for a few seconds. In all four the status code was no help. With this system you read the body.
 
 The full list, for anyone about to do the same install:
+
+1. The HA chart's bundled MinIO image cannot be pulled. Bring your own object storage.
+2. As root, posting to an org identifier that does not exist creates a new org, with a 200. Documented, and on by default.
+3. A real-time pipeline without its default destination stops writes to the source stream, and the ingest reply still names it. The canvas adds that destination for you. Do not lose it unless you mean to.
+4. Rejected old data is an HTTP 200 with the failure in the body.
+5. In-cluster alert webhooks are blocked by the SSRF guard until you set an environment variable.
+6. Collector restarts duplicate logs: `start_at: beginning`, and no checkpoint storage in the rendered config.
+7. A search during an ingester restart returned zero rows and no error for a few seconds.
+8. `ZO_MAX_FILE_RETENTION_TIME=60` does not put Parquet in object storage after 60 seconds, and the docs never said it would.
