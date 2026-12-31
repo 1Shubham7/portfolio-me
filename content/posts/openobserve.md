@@ -322,3 +322,5 @@ That second node is what keeps the raw copy. [The real-time pipeline docs](https
 I did not know any of that when I built mine. The screenshot above is from a re-test I did afterwards, on a clean canvas, with the org dropdown on `fraud_team` and `payments` as the source. The first time, I wired everything by hand: source stream `payments_raw`, then `parse_payment`, then a second function `drop_card_number` (which is `del(.card_number)` followed by `.`), then destination stream `payments_clean`.
 
 ![The pipeline canvas: payments_raw into parse_payment, then drop_card_number, then payments_clean](/blog/openobserve/step8-pipeline-canvas.jpg)
+
+The warning at the bottom of that screenshot is the canvas telling me a node can have only one incoming edge. I had connected the source to the function, and somewhere in the rewiring the default destination went. I do not remember deleting it on purpose. What I saved, according to `GET /api/default/pipelines`, was four nodes in a straight line and no destination for `payments_raw`.
