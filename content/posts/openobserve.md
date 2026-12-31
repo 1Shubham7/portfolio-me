@@ -135,3 +135,15 @@ The stream now existed. Its name came from the URL, `/api/{org}/{stream}/_json`,
 One small thing to know: the stream's stats said `doc_num: 0` right after that, while the three rows were already searchable. The stats only catch up once Parquet files exist, and there were none yet.
 
 Then I sent a record with a field the stream had never seen, `bank`, and another with `retry_count: 2`. I changed nothing by hand. The schema afterwards:
+
+```
+_timestamp   Int64
+amount       Float64
+bank         Utf8
+currency     Utf8
+level        Utf8
+message      Utf8
+order_id     Utf8
+retry_count  Int64
+service      Utf8
+```
