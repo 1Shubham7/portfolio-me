@@ -202,3 +202,5 @@ Setting `ZO_MAX_FILE_RETENTION_TIME=60` does not mean "in object storage within 
 The bucket layout is `files/{org}/{stream_type}/{stream}/{yyyy}/{mm}/{dd}/{hh}/`. The organization is a path prefix, as a tenant is in Loki. For each Parquet file there is also a `.ttv` file under a separate prefix, `files/default/index/payments_logs/`, about 4.7KiB each here, which is larger than the 2.4KiB of data it belongs to. Three log lines are not a fair test of an index.
 
 The WAL files look alarming at first. `ls` shows each one as 536870912 bytes, and there were three on one 2Gi PVC. `du -sh` on the directory said 148K. They are preallocated sparse files.
+
+## Killing both ingesters
