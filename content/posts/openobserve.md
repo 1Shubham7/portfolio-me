@@ -106,3 +106,5 @@ I fixed both before trying again, so I never saw what O2 does with a missing buc
 | MinIO (mine) | 1 | Deployment | 5Gi |
 
 That is fourteen pods and the CloudNativePG operator before the object storage, and before a single log line.
+
+I also lowered `ZO_MAX_FILE_RETENTION_TIME` from 600 to 60, so I would not have to wait ten minutes to watch a file move. That setting comes back later.
