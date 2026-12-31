@@ -80,3 +80,5 @@ config:
 ```
 
 The access key and secret go under `auth.ZO_S3_ACCESS_KEY` and `auth.ZO_S3_SECRET_KEY`. One MinIO pod on one PVC means the storage in this lab is not HA, whatever the rest of the cluster looks like.
+
+### NATS wants the disk it asked for
