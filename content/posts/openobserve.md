@@ -12,3 +12,5 @@ cover:
 I have run Loki for central logging across multiple clusters. The last time the choice of a central logging tool was mine to make, I compared Loki, OpenObserve and Elasticsearch. A few hard requirements decided it, SSO among them, and Loki integrates well with Grafana, so we chose Loki.
 
 Since then I have started using OpenObserve (O2 from here on) for central logging. I am writing this post to share what I loved about it coming from Loki, and what surprised me.
+
+Here is one of the surprises. I sent two log lines to a stream called `payments_raw`. The reply was this:
