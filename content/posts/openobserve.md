@@ -8,3 +8,5 @@ weight: 2
 cover:
     image: "/blog/openobserve/openobserve.png"
 ---
+
+I have run Loki for central logging across multiple clusters. The last time the choice of a central logging tool was mine to make, I compared Loki, OpenObserve and Elasticsearch. A few hard requirements decided it, SSO among them, and Loki integrates well with Grafana, so we chose Loki.
