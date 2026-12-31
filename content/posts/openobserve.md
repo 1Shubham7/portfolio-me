@@ -125,3 +125,7 @@ curl -u "$O2_USER:$O2_PASSWORD" http://localhost:5080/api/default/payments/_json
 ```
 
 And the reply to all three:
+
+```json
+{"code":200,"status":[{"name":"payments","successful":3,"failed":0}]}
+```
