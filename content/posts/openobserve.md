@@ -204,3 +204,5 @@ The bucket layout is `files/{org}/{stream_type}/{stream}/{yyyy}/{mm}/{dd}/{hh}/`
 The WAL files look alarming at first. `ls` shows each one as 536870912 bytes, and there were three on one 2Gi PVC. `du -sh` on the directory said 148K. They are preallocated sparse files.
 
 ## Killing both ingesters
+
+A WAL is only worth something if it replays. At 00:18:12 UTC I sent five logs with `service=crashtest`, got the 200, and in the same second did this:
